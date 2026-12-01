@@ -1,3 +1,4 @@
+import { AuthorLine } from "@/components/layout/author-line";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -99,6 +100,7 @@ export default async function CategoryPage({ params }: PageParams) {
           title={meta.title}
           subtitle={meta.intro}
         />
+        <AuthorLine lang={locale} dict={dict} />
       </div>
 
       <div className="mt-12">

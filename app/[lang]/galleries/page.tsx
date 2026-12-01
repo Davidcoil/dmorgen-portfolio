@@ -1,3 +1,4 @@
+import { AuthorLine } from "@/components/layout/author-line";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,6 +40,9 @@ export default async function GalleriesPage({ params }: LangParams) {
         title={dict.galleries.title}
         subtitle={dict.galleries.subtitle}
       />
+      <div className="text-center">
+        <AuthorLine lang={locale} dict={dict} />
+      </div>
 
       <div className="mt-16 divide-y divide-border border-y border-border">
         {gallerySlugs.map((slug, i) => {
