@@ -15,14 +15,14 @@ const item: Variants = {
   }),
 };
 
-/* Hero טיפוגרפי עריכתי — הכותרת מובילה, התמונה נושמת לצידה.
-   עקרון ברזל: אף מילה לא יושבת על פרצוף של אדם. */
+/* Hero: מי אני (פנים + שם) לפני מה אני אומר. בטלפון התמונה של דוד ראשונה,
+   כי זר שנוחת כאן צריך לראות פנים במסך הראשון. אף מילה לא יושבת על הפנים. */
 export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   return (
     <section className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 pt-28 pb-24 md:pt-44 md:pb-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-        {/* טקסט — תמיד ראשון, תמיד נקי מתמונה */}
-        <div>
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 pt-24 pb-24 md:gap-14 md:pt-44 md:pb-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+        {/* טקסט: בדסקטופ ראשון, בטלפון אחרי התמונה */}
+        <div className="order-2 lg:order-none">
           <motion.p
             variants={item}
             initial="hidden"
@@ -85,17 +85,17 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           initial={{ opacity: 0, scale: 0.985 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          className="relative"
+          className="relative order-1 lg:order-none"
         >
           <div className="overflow-hidden rounded-lg">
             <Image
-              src="/images/hero-real.jpg"
+              src="/images/about-david-portrait.jpg"
               alt={dict.hero.imageAlt}
               width={1200}
               height={1500}
               priority
               sizes="(max-width: 1024px) 100vw, 46vw"
-              className="aspect-[4/5] w-full object-cover"
+              className="aspect-[4/5] max-h-[46svh] w-full object-cover object-[50%_30%] lg:max-h-none"
             />
           </div>
           <figcaption className="mt-4 text-xs tracking-wide text-muted-foreground">

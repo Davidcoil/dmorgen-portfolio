@@ -27,6 +27,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   useEffect(() => setOpen(false), [pathname]);
 
   const links = [
+    { href: `/${lang}`, label: dict.nav.home },
     { href: `/${lang}/galleries`, label: dict.nav.galleries },
     { href: `/${lang}/about`, label: dict.nav.about },
     { href: `/${lang}/contact`, label: dict.nav.contact },

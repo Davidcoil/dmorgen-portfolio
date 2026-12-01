@@ -10,6 +10,7 @@ import {
 } from "@/lib/i18n/config";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { LanguageHint } from "@/components/layout/language-hint";
 import { ChatAssistant } from "@/components/chat-assistant/chat-assistant";
 import { JsonLdScript } from "@/lib/seo/json-ld-script";
 import { siteGraphJsonLd } from "@/lib/seo/jsonld";
@@ -109,6 +110,7 @@ export default async function LangLayout({
         <main>{children}</main>
         <SiteFooter lang={locale} dict={dict} />
         <ChatAssistant lang={locale} chat={dict.chat} />
+        {locale === "he" && <LanguageHint />}
         {/* מדידת ביקורים בלי עוגיות (Vercel Web Analytics). מקור ההגעה, כולל chatgpt.com, מופיע בלוח. */}
         <Analytics />
       </body>

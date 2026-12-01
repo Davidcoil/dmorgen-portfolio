@@ -27,6 +27,7 @@ export const en: Dictionary = {
     clientAreaTitle: "Client Area | David Morgenstern",
   },
   nav: {
+    home: "Home",
     galleries: "Work",
     about: "About",
     clientArea: "Client Area",
@@ -42,7 +43,7 @@ export const en: Dictionary = {
       "You don't need to know how to pose. That's my job: understand the people, help when needed, and make space for real moments. The same thinking guides how I photograph events, families, portraits and businesses.",
     ctaPrimary: "See my work",
     ctaSecondary: "Tell me what you're planning",
-    imageAlt: "Woman's portrait in soft studio light, photographed by David Morgenstern",
+    imageAlt: "David Morgenstern",
   },
   home: {
     shootTypes: {

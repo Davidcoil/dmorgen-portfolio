@@ -40,6 +40,17 @@ const subdomainRedirects = (["he", "en", "m"] as const).map((sub) => ({
   permanent: true,
 }));
 
+// השפה לפי הטלפון של המבקר. מי שהשפה הראשונה בדפדפן שלו עברית מקבל עברית, כל השאר אנגלית.
+// בלי כותרת שפה בכלל (Googlebot, תצוגות קישור) נשאר בדיוק כמו קודם: 308 קבוע לעברית,
+// כך שמבחינת גוגל שום דבר לא זז. ההפניות לפי שפה זמניות (307), כי הן משתנות לפי מבקר.
+const toEnglish = (hePath: string) => hePath.replace(/^\/he(?=\/|$)/, "/en");
+const byBrowserLanguage = (r: { source: string; destination: string }) => [
+  { source: r.source, has: [{ type: "header" as const, key: "accept-language", value: "(he|iw).*" }], destination: r.destination, permanent: false },
+  { source: r.source, has: [{ type: "header" as const, key: "accept-language" }], destination: toEnglish(r.destination), permanent: false },
+  { source: r.source, destination: r.destination, permanent: true },
+];
+const languageAwareRedirects = [{ source: "/", destination: "/he" }, ...wixRedirects].flatMap(byBrowserLanguage);
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false, // מסתיר X-Powered-By — פחות רעש, יותר פרימיום
@@ -66,7 +77,7 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return [...subdomainRedirects, ...wixRedirects];
+    return [...subdomainRedirects, ...languageAwareRedirects];
   },
 };
 
