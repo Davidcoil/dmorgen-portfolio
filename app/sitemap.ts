@@ -6,9 +6,9 @@ import { gallerySlugs, getCategoryImages, type GalleryCategorySlug } from "@/lib
    CONTENT_UPDATED: התאריך שבו התוכן הציבורי השתנה באמת (קופי V2 עלה 15.11.2026).
    מעדכנים ידנית כשמשנים תוכן, לא בכל פריסה. גוגל ובינג סומכים על lastmod רק כשהוא אמין.
    priority ו-changefreq הוסרו: גוגל מתעלם מהם. */
-const CONTENT_UPDATED = new Date("2026-11-15");
+const CONTENT_UPDATED = new Date("2026-12-04");
 
-const paths = ["", "/galleries", ...gallerySlugs.map((s) => `/galleries/${s}`), "/about", "/contact", "/privacy"];
+const paths = ["", "/sessions", "/business", "/galleries", ...gallerySlugs.map((s) => `/galleries/${s}`), "/about", "/contact", "/privacy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com").replace(/\/$/, "");

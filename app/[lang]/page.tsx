@@ -3,17 +3,16 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageMeta } from "@/lib/seo/meta";
 import { defaultLocale, locales, type Locale } from "@/lib/i18n/config";
 import { Hero } from "@/components/home/hero";
-import { ShootTypes } from "@/components/home/shoot-types";
 import { CategoryTabs } from "@/components/home/category-tabs";
-import { ValueProps } from "@/components/home/value-props";
+import { Offers } from "@/components/offers/offers";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { Wall } from "@/components/home/wall";
 import { Corporate } from "@/components/home/corporate";
 import { AboutTeaser } from "@/components/home/about-teaser";
 import { CtaSection } from "@/components/home/cta-section";
 
-/* דף הבית: הירו טיפוגרפי → רצועת ביטחון → סיפורי לקוחות → ערכים →
-   איך זה עובד → מסלול קורפורייט → טיזר אישי → סגירה שקטה.
+/* דף הבית: שורת הזהות → שלוש ההצעות → איך זה עובד → הודעות לקוחות →
+   עבודות → עסקים → טיזר אישי → סגירה.
    עקרון: הלקוח הוא הגיבור; שום טקסט לא יושבת על פרצוף. */
 export async function generateMetadata({
   params,
@@ -42,11 +41,10 @@ export default async function HomePage({
   return (
     <>
       <Hero lang={locale} dict={dict} />
-      <ShootTypes lang={locale} dict={dict} />
-      <CategoryTabs lang={locale} dict={dict} />
-      <ValueProps dict={dict} />
-      <Wall dict={dict} limit={6} />
+      <Offers lang={locale} dict={dict} />
       <HowItWorks dict={dict} />
+      <Wall dict={dict} />
+      <CategoryTabs lang={locale} dict={dict} />
       <Corporate lang={locale} dict={dict} />
       <AboutTeaser lang={locale} dict={dict} />
       <CtaSection lang={locale} dict={dict} />

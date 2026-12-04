@@ -25,16 +25,23 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 /* עמוד צור קשר: טופס קביעת תאריך (נפתח בוואטסאפ) + פרטי קשר ישירים. */
-export default async function ContactPage({ params }: LangParams) {
+/* ?offer= מגיע מכרטיסי ההצעות ומדף העסקים, ובוחר מראש את השורה בטופס. */
+const OFFER_INDEX: Record<string, number> = { photogenic: 0, "photogenic-plus": 1, family: 2, business: 3, talk: 4 };
+
+export default async function ContactPage({
+  params,
+  searchParams,
+}: LangParams & { searchParams: Promise<{ offer?: string }> }) {
   const { lang } = await params;
+  const { offer } = await searchParams;
   const locale = resolveLocale(lang);
   const dict = await getDictionary(locale);
   const t = dict.contact;
 
   const wa = whatsappLink(
     locale === "he"
-      ? "היי דוד, אני רוצה לספר לך מה אנחנו מתכננים לצלם."
-      : "Hi David, I'd like to tell you what we're planning to photograph."
+      ? "היי דוד, יש לי שאלה לפני שאני מזמין."
+      : "Hi David, I have a question before I book."
   );
 
   const directItems = [
@@ -78,7 +85,7 @@ export default async function ContactPage({ params }: LangParams) {
 
       <div className="mt-14 grid items-start gap-8 lg:grid-cols-5">
         <div className="order-last lg:order-none lg:col-span-3">
-          <BookingForm dict={dict} lang={locale} />
+          <BookingForm dict={dict} lang={locale} initialType={OFFER_INDEX[offer ?? ""] ?? 0} />
         </div>
 
         {directItems.length > 0 && (

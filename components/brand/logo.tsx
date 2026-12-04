@@ -59,14 +59,14 @@ export function BrandLogo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "text-[1.35rem] font-extrabold tracking-tight",
+            "whitespace-nowrap text-[1.15rem] font-extrabold sm:text-[1.35rem] tracking-tight",
             dark ? "text-[#FBF8F1]" : "text-[#2A241D]"
           )}
         >
           {lang === "he" ? "דוד מורגנשטרן" : "David Morgenstern"}
         </span>
-        <span className="mt-1.5 text-[10px] font-semibold tracking-[0.32em] text-champagne-600">
-          {lang === "he" ? "צילום אירועים ומשפחה" : "EVENTS & FAMILY PHOTOGRAPHY"}
+        <span className="mt-1.5 whitespace-nowrap text-[10px] font-semibold tracking-[0.32em] text-champagne-600">
+          {lang === "he" ? "צילום ושיווק" : "PHOTO & MARKETING"}
         </span>
       </span>
     </span>

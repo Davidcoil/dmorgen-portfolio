@@ -18,10 +18,10 @@ export interface GalleryImage {
 }
 
 export const gallerySlugs: GalleryCategorySlug[] = [
-  "events",
-  "family",
   "portraits",
+  "family",
   "business",
+  "events",
 ];
 
 const img = (

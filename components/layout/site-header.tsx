@@ -27,6 +27,8 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   useEffect(() => setOpen(false), [pathname]);
 
   const links = [
+    { href: `/${lang}/sessions`, label: dict.nav.sessions },
+    { href: `/${lang}/business`, label: dict.nav.business },
     { href: `/${lang}/galleries`, label: dict.nav.galleries },
     { href: `/${lang}/about`, label: dict.nav.about },
     { href: `/${lang}/contact`, label: dict.nav.contact },
@@ -42,7 +44,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             : "border-b border-transparent bg-transparent"
         )}
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-6">
           <Link href={`/${lang}`} aria-label={dict.meta.siteName}>
             <BrandLogo lang={lang} />
           </Link>
@@ -76,7 +78,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             <LanguageSwitcher lang={lang} />
             <Link
               href={`/${lang}/contact`}
-              className="whitespace-nowrap rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background transition-colors hover:bg-champagne-600"
+              className="hidden whitespace-nowrap rounded-full bg-foreground px-4 py-2 text-xs sm:inline-block font-semibold text-background transition-colors hover:bg-champagne-600"
             >
               {dict.nav.bookNow}
             </Link>

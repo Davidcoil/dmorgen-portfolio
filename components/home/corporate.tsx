@@ -65,7 +65,7 @@ export function Corporate({
         >
           <div className="flex flex-col items-center justify-center gap-5 sm:flex-row">
             <Button asChild size="lg">
-              <Link href={`/${lang}/galleries/business`}>
+              <Link href={`/${lang}/business`}>
                 {t.ctaGallery}
                 <ArrowLeft className="h-4 w-4 ltr:rotate-180" aria-hidden />
               </Link>

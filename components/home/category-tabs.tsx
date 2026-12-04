@@ -19,7 +19,7 @@ import { Lightbox } from "@/components/gallery/lightbox";
 /* סיפורי לקוחות בדף הבית — אינדקס עריכתי לפי סוג הלקוח, לא טאבים רועשים.
    כל סיפור נפתח בהקדמה קצרה; התמונות נושמות בפריים שקט. */
 export function CategoryTabs({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const [active, setActive] = useState<GalleryCategorySlug>("events");
+  const [active, setActive] = useState<GalleryCategorySlug>("portraits");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const images = getCategoryImages(active);
   const catMeta = dict.galleries.categories[active];
@@ -34,7 +34,7 @@ export function CategoryTabs({ lang, dict }: { lang: Locale; dict: Dictionary })
 
       {/* אינדקס סיפורים — טקסט עם קו תחתון, לא כפתורי פיל */}
       <div className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-        {gallerySlugs.map((slug, i) => {
+        {gallerySlugs.filter((s) => s !== "events").map((slug, i) => {
           const isActive = slug === active;
           return (
             <button

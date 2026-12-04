@@ -1,8 +1,7 @@
 /* ============================================================================
  * English dictionary. Mirrors the Hebrew key structure exactly.
- * Copy V2 (15 Nov 2026), from 04_COPY_EN_APPROVAL.md. The Hebrew is
- * authoritative for intent; this is written English, not a translation.
- * No long dashes. No wedding content. No unconfirmed facts.
+ * Offers structure (4 Dec 2026). Written in English, not translated.
+ * No long dashes. No exclamation marks. No event photography.
  * ========================================================================== */
 
 import type { Dictionary } from "./he";
@@ -10,136 +9,138 @@ import type { Dictionary } from "./he";
 export const en: Dictionary = {
   meta: {
     siteName: "David Morgenstern",
-    title: "David Morgenstern | Events, Families, Portraits & Business Photography",
+    title: "David Morgenstern | I make people photogenic and businesses in demand",
     description:
-      "Photography for events, families, portraits and businesses. Thoughtful planning, attention to people and a clear approach to the final images.",
+      "Personal portraits for people who don't like being photographed, couple and family sessions, and marketing for businesses. Jerusalem. Book directly online.",
   },
   seo: {
     galleriesTitle: "Photography Portfolio | David Morgenstern",
     galleriesDescription:
-      "Selected events, families, portraits and business photography by David Morgenstern.",
-    aboutTitle: "About David Morgenstern | People, Photography and Creative Thinking",
+      "Portraits, families and work for businesses. People who didn't like being photographed, and came out looking good.",
+    aboutTitle: "About David Morgenstern | Photography, Marketing and Advertising",
     aboutDescription:
-      "David Morgenstern photographs events, families, portraits and businesses. He comes prepared, adapts to the day, and gets the important photos first.",
-    contactTitle: "Contact David Morgenstern | Photography Inquiries",
+      "David Morgenstern photographs people who don't like being photographed, and writes for businesses that want to be chosen.",
+    contactTitle: "Book or Contact | David Morgenstern",
     contactDescription:
-      "Tell David Morgenstern what you'd like photographed, where and when. An event, family photos, a portrait or business photography. Your details go straight to David.",
+      "Pick a session, give 2 or 3 dates that work, and David gets back to you to confirm. You can also tell him about a business or a talk.",
     clientAreaTitle: "Client Area | David Morgenstern",
+    sessionsTitle: "Personal, Couple and Family Sessions | David Morgenstern",
+    sessionsDescription:
+      "A personal session for people who don't like being photographed, from ₪2,400. See the photos on a screen while you shoot, and choose together. Couples and families, ₪4,000.",
+    businessTitle: "Marketing and Advertising for Businesses | David Morgenstern",
+    businessDescription:
+      "Photos and words for freelancers, marketing and AI projects for businesses, and a talk for companies and communities on looking good in every photo.",
   },
   nav: {
+    sessions: "Sessions",
+    business: "Business",
     galleries: "Work",
     about: "About",
     clientArea: "Client Area",
     contact: "Contact",
-    bookNow: "Get in touch",
+    bookNow: "Book",
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },
   hero: {
-    eyebrow: "David Morgenstern | Events, family, portrait and business photography",
-    title: "There are no unphotogenic people.",
-    subtitle:
-      "You don't need to know how to pose. That's my job: understand the people, help when needed, and make space for real moments. The same thinking guides how I photograph events, families, portraits and businesses.",
-    ctaPrimary: "See my work",
-    ctaSecondary: "Tell me what you're planning",
-    imageAlt: "Woman's portrait in soft studio light, photographed by David Morgenstern",
+    eyebrow: "David Morgenstern · Photography, marketing and advertising",
+    title: "I make people photogenic and businesses in demand.",
+    subtitle: "Because everyone deserves to like what they see.",
+    ctaPrimary: "What you can book",
+    ctaSecondary: "For businesses",
+    imageAlt: "Woman's portrait in soft light, photographed by David Morgenstern",
+  },
+  offers: {
+    eyebrow: "What you can book",
+    title: "Choose, book, show up.",
+    note: "Prices include VAT.",
+    items: [
+      {
+        slug: "photogenic",
+        name: "Photogenic",
+        tagline: "A personal session for people who don't like being photographed.",
+        price: "₪2,400",
+        includes: [
+          "90 minutes on a weekday morning, at one regular spot in Jerusalem",
+          "See the photos on a screen while we shoot",
+          "Choose 12 together, edited and yours within a week",
+          "Your photogenic guide: what works for you in photos, for life",
+        ],
+        cta: "Book",
+      },
+      {
+        slug: "photogenic-plus",
+        name: "Photogenic & In Demand",
+        tagline: "For freelancers and professionals: the photos, and the words.",
+        price: "₪3,900",
+        includes: [
+          "Everything in Photogenic",
+          "A 20 minute conversation during the session about what you do and for whom",
+          "An About text for your website and Google, plus a short line for WhatsApp and your profiles. I write them",
+          "One round of edits. Everything delivered within 10 days",
+        ],
+        cta: "Book",
+      },
+      {
+        slug: "family",
+        name: "Couple or family",
+        tagline: "The two of you, or parents and kids.",
+        price: "₪4,000",
+        includes: [
+          "Up to 2 hours, at a place we choose together",
+          "Up to 8 people",
+          "Edited gallery within 10 days",
+          "Only 2 dates a month",
+        ],
+        cta: "Book",
+      },
+    ],
   },
   home: {
-    shootTypes: {
-      title: "What are you planning?",
-      cta: "See photos",
-      items: [
-        {
-          slug: "events",
-          title: "Events",
-          text: "Bar and Bat Mitzvahs, brit ceremonies, birthdays and company events. I start by finding out which people and moments matter most.",
-        },
-        {
-          slug: "family",
-          title: "Family and children",
-          text: "I want you to have a good photo of everyone together. And if everyone starts laughing for real along the way, I'm not going to stop them.",
-        },
-        {
-          slug: "portraits",
-          title: "Portraits",
-          text: "You don't need to know how to pose. I guide you, look for the best light and adjust as we go, even if you've never liked photos of yourself.",
-        },
-        {
-          slug: "business",
-          title: "Business photography",
-          text: "A team photo, professional portrait and company event do different jobs. I start with how you'll use the images, then plan around that.",
-        },
-      ],
-    },
     galleriesEyebrow: "Selected work",
-    galleriesTitle: "Some of my work",
-    galleriesSubtitle:
-      "Families, events, portraits and business photography. Take a look and see if this is the kind of photography you are looking for.",
+    galleriesTitle: "People who didn't like being photographed",
+    galleriesSubtitle: "Portraits, families and work for businesses.",
     galleriesCta: "See all work",
-    approach: {
-      eyebrow: "Behind the photos",
-      title: "I come with a plan. Then I work with what's actually there.",
-      intro:
-        "For outdoor sessions, I like to arrive early, check the location and light, and prepare. Then I meet the people, and the plan meets real life. I adjust to them and the time we have. First, we get the important shots. Then there's room for everything else.",
-      items: [
-        {
-          title: "Know what matters",
-          text: "Who must be in the photos? What do you most want to see afterwards? I'd rather know before the event begins.",
-        },
-        {
-          title: "Guide without pressure",
-          text: "If people need help posing, I guide them. If they're tense, I help them loosen up. And if something great happens naturally, I don't get in its way.",
-        },
-        {
-          title: "Focus on the result",
-          text: "First, the photos that really matter to you. Then we can explore, try other ideas and have some fun. When time gets tight, priorities matter.",
-        },
-      ],
-    },
     howItWorks: {
-      eyebrow: "Know what comes next",
-      title: "From your message to your photos",
+      eyebrow: "How it works",
+      title: "Three steps.",
       steps: [
         {
-          title: "Your message",
-          text: "Tell me what you're planning, where and when, and what matters to you.",
+          title: "Choose and book",
+          text: "Pick a session and give me 2 or 3 dates that work for you. I'll get back to you to confirm.",
         },
         {
-          title: "Define the job",
-          text: "We agree on the scope, price and deliverables in writing before booking.",
+          title: "Get photographed",
+          text: "I'll guide you. You'll see yourself on the screen while we shoot.",
         },
         {
-          title: "The shoot",
-          text: "We arrive prepared and adapt to the day as it unfolds.",
-        },
-        {
-          title: "Delivery",
-          text: "Selected, edited digital files, delivered as agreed.",
+          title: "Receive",
+          text: "The photos we chose together, edited, by the date in your booking.",
         },
       ],
     },
     corporate: {
       eyebrow: "For businesses",
-      title: "A good business image needs to know where it's going to work.",
+      title: "A good business shouldn't stay a secret.",
       subtitle:
-        "A team portrait, a website image and company event photography can all look great, but they have different jobs. Once I know who will see the images and where they'll be used, I can plan a shoot that fits.",
+        "Before I picked up a camera, I worked in advertising. Today I help good businesses get noticed, earn trust and get chosen by more people.",
       services: [
         {
-          title: "Company events and conferences",
-          text: "We identify the people, activities and moments to cover, and how the pictures will be used.",
+          title: "Make people stop.",
+          text: "Photos, ads and content people want to look at.",
         },
         {
-          title: "Business portraits",
-          text: "Photos of the people behind your business, for your website, professional profiles and marketing.",
+          title: "Make people want it.",
+          text: "Messages that connect and get people to reach out.",
         },
         {
-          title: "Marketing images",
-          text: "Photography planned for where the finished images need to work.",
+          title: "Make things work.",
+          text: "AI systems and automations that save time and never miss an inquiry.",
         },
       ],
-      ctaGallery: "See business photography",
-      ctaTalk: "Ask about a business shoot",
-      waMessage: "Hi David, I'd like to talk about business photography.",
+      ctaGallery: "What I do for businesses",
+      ctaTalk: "Talk about your business",
+      waMessage: "Hi David, I have a business and I'd like to talk.",
     },
     wall: {
       eyebrow: "Messages I've received",
@@ -155,32 +156,8 @@ export const en: Dictionary = {
         },
         {
           quote:
-            "Four Bar Mitzvahs in our family. Besides a photographer of the highest level, we got to know an amazing person. Everyone who sees the albums is moved by their beauty and asks who the photographer is.",
-          who: "The S. family",
-          context: "Netanya",
-        },
-        {
-          quote:
-            "We've done several events and never met a photographer like you. The album is perfect, everything stylish and at a high level. We can't stop leafing through it.",
-          who: "Tzipi",
-          context: "after a Bar Mitzvah",
-        },
-        {
-          quote:
             "Your gentleness and consideration in the craft of photography cannot be priced in money.",
           who: "Azriel",
-          context: "",
-        },
-        {
-          quote:
-            "The album is amazing. You are very talented. You'll be the photographer for all our family events.",
-          who: "Ofra",
-          context: "",
-        },
-        {
-          quote:
-            "A lovely, thoughtful album, beautiful photos taken with a master's hand and the utmost attention. I appreciate the personal attitude and the patience with the delays on our side.",
-          who: "Yehudit",
           context: "",
         },
         {
@@ -190,14 +167,10 @@ export const en: Dictionary = {
           context: "",
         },
         {
-          quote: "The pictures are stunning! I don't know how I will be able to choose photos for an album, they are all so good.",
-          who: "Shani",
-          context: "in the original English",
-        },
-        {
-          quote: "The album is insane. Service and reliability above and beyond.",
-          who: "P.",
-          context: "2023",
+          quote:
+            "A lovely, thoughtful album, beautiful photos taken with a master's hand and the utmost attention. I appreciate the personal attitude and the patience with the delays on our side.",
+          who: "Yehudit",
+          context: "",
         },
       ],
     },
@@ -209,12 +182,53 @@ export const en: Dictionary = {
       imageAlt: "David Morgenstern, no camera in hand",
     },
     cta: {
-      title: "What are you planning?",
-      subtitle:
-        "An event, family pictures, a portrait or photos for your business. Tell me a little about what you need, where and when, and we'll see if it's a fit.",
-      primary: "Share the details",
-      secondary: "Message me on WhatsApp",
+      title: "Everyone deserves to look at a photo of themselves and feel good.",
+      subtitle: "Pick a session, give me dates that work for you, and I'll get back to you.",
+      primary: "Book",
+      secondary: "Ask on WhatsApp",
     },
+  },
+  sessionsPage: {
+    eyebrow: "Sessions",
+    title: "You don't need to know how to pose.",
+    titleLine2: "I need to know how to photograph you.",
+    subtitle:
+      "Not sure what to do with your hands? Don't like your smile? Always look strange in photos? That's what I'm here for.",
+    divider: "Feeling good makes good photos.",
+    guaranteeTitle: "And if you don't like how you look?",
+    guaranteeText:
+      "In a personal session, we shoot again, once, at no charge, within 14 days of receiving your photos.",
+    faqTitle: "Questions",
+  },
+  businessPage: {
+    eyebrow: "Marketing and advertising for businesses",
+    title: "A good business shouldn't stay a secret.",
+    subtitle:
+      "I help good businesses get more attention, earn more trust and get chosen by more people.",
+    soloTitle: "When the business is you",
+    soloText:
+      "Therapists, lawyers, consultants, coaches. Before people contact you, they want to see who they'll meet and understand what you do. One session gives you both.",
+    projectsTitle: "Projects for businesses",
+    projectsText: "I work with a few businesses at a time, on what moves their numbers.",
+    projects: [
+      {
+        title: "Ads, emails and landing pages",
+        text: "In the language your customers actually speak.",
+      },
+      {
+        title: "Messaging for your sales team",
+        text: "What to say, how to handle objections, and what to send after a call.",
+      },
+      {
+        title: "AI systems that do part of the work",
+        text: "For example, every inquiry on this website reaches me within seconds, with a reply already drafted. I built it for myself, and I build them for businesses.",
+      },
+    ],
+    projectsCta: "Tell me about your business",
+    groupsTitle: "For companies and communities",
+    groupsText:
+      "Photogenic in an Hour: a practical talk on looking good in every photo, from Zoom calls to profile pictures. Personal sessions for participants can be added.",
+    groupsCta: "Ask about a talk",
   },
   galleries: {
     title: "See it in the pictures",
@@ -302,30 +316,37 @@ export const en: Dictionary = {
     ctaSecondary: "Talk about a shoot",
   },
   contact: {
-    title: "What would you like photographed?",
+    title: "What would you like to book?",
     subtitle:
-      "Tell me a little about the job: what kind of photography, the approximate date, location and anything especially important. The details come straight to me, and I'll get back to you.",
+      "Pick a session and give me 2 or 3 dates that work for you, at least three weeks from today. Your details come straight to me, and I'll get back to you to confirm the date and payment.",
     form: {
       name: "Name",
       namePlaceholder: "What should I call you?",
       phone: "Phone",
       phonePlaceholder: "Best number to reach you",
-      eventType: "What do you need?",
-      eventDate: "Approximate date",
-      message: "Tell me what's important (optional)",
-      messagePlaceholder: "Location, who's involved, what you'd like to receive...",
-      submit: "Send the details",
+      eventType: "What are you booking?",
+      eventDate: "Your preferred date",
+      message: "1 or 2 more dates, and anything important (optional)",
+      messagePlaceholder: "Other dates, who's coming, tell me about your business...",
+      submit: "Send",
       sending: "Sending...",
-      note: "Your details come straight to me. After sending, you can continue on WhatsApp too.",
+      note: "No payment yet. You pay once I've confirmed the date.",
       phoneInvalid: "Looks like the phone number is missing a digit.",
       sentTitle: "Got it, thank you.",
-      sentText: "Your details are with me and I'll get back to you soon. Want to add something? You can continue on WhatsApp.",
+      sentText: "Your details are with me and I'll get back to you to confirm the date. Want to add something? You can continue on WhatsApp.",
       continueWhatsapp: "Continue on WhatsApp",
       fallbackTitle: "One more small step",
       fallbackText: "Tap the button to send me your details on WhatsApp, or just call.",
       sendWhatsapp: "Send on WhatsApp",
       callLabel: "Call:",
-      eventTypes: ["Event", "Family & children", "Portrait", "Business photography", "Something else"],
+      eventTypes: [
+        "Photogenic · ₪2,400",
+        "Photogenic & In Demand · ₪3,900",
+        "Couple or family · ₪4,000",
+        "A business project",
+        "A talk for a company or community",
+        "Something else",
+      ],
     },
     direct: {
       title: "Prefer to message me directly?",
@@ -343,7 +364,7 @@ export const en: Dictionary = {
     newSiteNote: "This opens a separate website.",
   },
   footer: {
-    services: "Events | Families | Portraits | Business photography",
+    services: "Photogenic | Photogenic & In Demand | Couples & families | Business",
     navTitle: "Navigation",
     contactTitle: "Contact",
     rights: "All rights reserved",
@@ -356,12 +377,12 @@ export const en: Dictionary = {
     inputPlaceholder: "Type a message",
     sendLabel: "Send",
     welcome:
-      "Hi, I'm David's assistant on the site. Ask me about the kinds of shoots, pricing, or how it works. And if you type a phone number here, I'll pass it on to David.",
+      "Hi, I'm David's assistant on the site. Ask me about sessions, prices or how to book. And if you type a phone number here, I'll pass it on to David.",
     quickReplies: [
-      { label: "Event photography", intent: "events" },
-      { label: "Family sessions", intent: "family" },
+      { label: "Personal session", intent: "portraits" },
+      { label: "Couple or family", intent: "family" },
       { label: "How much does it cost?", intent: "pricing" },
-      { label: "How does it work?", intent: "booking" },
+      { label: "How do I book?", intent: "booking" },
     ],
     sendNumber: "Send my number to David",
     numberSent: "David has your number. He'll get back to you soon.",
@@ -371,36 +392,40 @@ export const en: Dictionary = {
     title: "Questions people ask me",
     items: [
       {
-        q: "How is the price determined?",
-        a: "It depends on the type of shoot, scope, location and deliverables. Once I understand what you need, I'll send a written proposal explaining what's included.",
+        q: "We're really not photogenic.",
+        a: "That's why you need me, not a filter. I'll guide you from the first minute.",
       },
       {
-        q: "When will we receive the photos?",
-        a: "We agree on the delivery date before booking, and it appears in the proposal. The photos are delivered after selection and editing, as agreed.",
+        q: "We don't know how to pose.",
+        a: "That's my job, not yours. I'll tell you how to stand, where to look and what to do with your hands.",
       },
       {
-        q: "What will we receive?",
-        a: "Digital photo files, selected and edited according to the scope and terms of the proposal. You'll know exactly what's included.",
+        q: "I don't like my smile.",
+        a: "Tell me as much as you can: how you feel and what bothers you. I have a lot of experience and techniques that bring out your strengths more than the parts you like less. It's teamwork, and the most important part is that we talk. I'm here to understand what's hard for you and find the way to show you at your best.",
       },
       {
-        q: "Where do you work?",
-        a: "I travel from Jerusalem to shoots across Israel. Any travel costs will be shown in the proposal.",
+        q: "Our kids won't cooperate.",
+        a: "Kids are adults in small packages. They need to arrive ready: well rested, well fed, and told what's going to happen. And you, go with the flow. Sometimes they still won't cooperate, and that's fine, they're kids. We'll find a way to get them on board. And if we can't, we'll try another day. I'm with you.",
       },
       {
-        q: "We're not comfortable in front of a camera. Is that a problem?",
-        a: "Not at all. I'll help with posing, lighting and pacing until we find a way that feels comfortable and fits the result you're after.",
+        q: "How many photos do we get?",
+        a: "I filter the photos so you don't have to. In a personal session we choose 12 together on the screen at the end. For couples and families you get an edited gallery of only the ones worth keeping.",
       },
       {
-        q: "Will you photograph the shoot yourself?",
-        a: "Yes, today I photograph every shoot myself. You'll know who is photographing the job before you book.",
+        q: "How do we pay?",
+        a: "Send a request with your dates. Once I confirm the date, you pay the full amount through a payment link, and the session is yours. A tax invoice comes with every booking.",
       },
       {
-        q: "Why hire a photographer when my phone is great?",
-        a: "Phones can take wonderful photos. My work also includes guiding people, building the frame, adapting to changing conditions and capturing the images while you enjoy what's happening.",
+        q: "Where do you shoot?",
+        a: "Personal sessions: at a regular spot in Jerusalem where I know every corner and every kind of light. Couples and families: in Jerusalem or anywhere in Israel, same price.",
       },
       {
-        q: "What kinds of photography can I book?",
-        a: "Bar and Bat Mitzvahs, brit ceremonies, birthdays, family photos, portraits, company events and business photography. Something else in mind? Tell me about it and we'll see.",
+        q: "What if it rains?",
+        a: "Rain, illness, or a day the kids just aren't with us: we pick a new date, once, at no extra charge.",
+      },
+      {
+        q: "Can I buy it as a gift?",
+        a: "Yes. Message me on WhatsApp with who it's for, and we'll set it up together.",
       },
     ],
   },

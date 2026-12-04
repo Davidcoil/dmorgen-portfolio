@@ -65,13 +65,13 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             className="mt-10 flex flex-wrap items-center gap-7"
           >
             <Link
-              href={`/${lang}/galleries`}
+              href={`/${lang}/sessions`}
               className="rounded-full bg-foreground px-8 py-4 text-sm font-semibold text-background transition-all duration-300 hover:bg-champagne-600"
             >
               {dict.hero.ctaPrimary}
             </Link>
             <Link
-              href={`/${lang}/contact`}
+              href={`/${lang}/business`}
               className="text-sm font-semibold text-foreground underline decoration-champagne-400 decoration-2 underline-offset-8 transition-colors hover:text-champagne-600 hover:decoration-champagne-600"
             >
               {dict.hero.ctaSecondary}

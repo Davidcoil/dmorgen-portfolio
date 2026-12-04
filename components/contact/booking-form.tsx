@@ -12,11 +12,19 @@ type Status = "idle" | "sending" | "sent" | "fallback";
 /* טופס יצירת קשר: הפרטים נשלחים קודם לדוד (/api/lead → טלגרם),
    ורק אחר כך מוצע להמשיך בוואטסאפ. אם השליחה נכשלה, הפונה מקבל
    כפתור וואטסאפ עם הפרטים ומספר טלפון, כך ששום פנייה לא הולכת לאיבוד. */
-export function BookingForm({ dict, lang }: { dict: Dictionary; lang: string }) {
+export function BookingForm({
+  dict,
+  lang,
+  initialType = 0,
+}: {
+  dict: Dictionary;
+  lang: string;
+  initialType?: number;
+}) {
   const t = dict.contact.form;
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [eventType, setEventType] = useState(t.eventTypes[0]);
+  const [eventType, setEventType] = useState(t.eventTypes[initialType] ?? t.eventTypes[0]);
   const [date, setDate] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
@@ -28,11 +36,11 @@ export function BookingForm({ dict, lang }: { dict: Dictionary; lang: string }) 
     "w-full rounded-lg border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-all duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/25";
 
   const waText = [
-    "היי דוד, אני רוצה לספר לך מה אנחנו מתכננים לצלם.",
+    "היי דוד, אני רוצה להזמין.",
     `שם: ${name}`,
     `טלפון: ${phone}`,
-    `מה מצלמים: ${eventType}`,
-    date && `תאריך משוער: ${date}`,
+    `מה מזמינים: ${eventType}`,
+    date && `מועד מועדף: ${date}`,
     message.trim() && `פרטים נוספים: ${message.trim()}`,
   ]
     .filter(Boolean)

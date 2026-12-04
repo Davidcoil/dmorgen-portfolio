@@ -18,13 +18,16 @@ function pagesSection(base: string): string {
   const pages: Array<[string, string]> = [
     ["עמוד הבית (עברית)", `${base}/he`],
     ["Homepage (English)", `${base}/en`],
+    ["צילומים: מה אפשר להזמין", `${base}/he/sessions`],
+    ["עסקים", `${base}/he/business`],
     ["עבודות", `${base}/he/galleries`],
-    ["גלריית אירועים", `${base}/he/galleries/events`],
     ["גלריית משפחה וילדים", `${base}/he/galleries/family`],
     ["פורטרטים", `${base}/he/galleries/portraits`],
     ["תדמית לעסקים", `${base}/he/galleries/business`],
     ["על דוד", `${base}/he/about`],
     ["דברו איתי", `${base}/he/contact`],
+    ["Sessions (English)", `${base}/en/sessions`],
+    ["Business (English)", `${base}/en/business`],
     ["Portfolio (English)", `${base}/en/galleries`],
     ["About David (English)", `${base}/en/about`],
     ["Contact (English)", `${base}/en/contact`],
@@ -43,13 +46,6 @@ export async function buildLlmsTxt(): Promise<string> {
   const base = siteUrl();
   const he = await getDictionary("he");
   const en = await getDictionary("en");
-  const categories = (Object.keys(he.galleries.categories) as Array<
-    keyof typeof he.galleries.categories
-  >).map((slug) => {
-    const cat = he.galleries.categories[slug];
-    return `- ${cleanSeoText(cat.title)}: ${cleanSeoText(cat.description)}`;
-  });
-
   const categoriesEn = (Object.keys(en.galleries.categories) as Array<
     keyof typeof en.galleries.categories
   >).map((slug) => {
@@ -65,19 +61,20 @@ export async function buildLlmsTxt(): Promise<string> {
     cleanSeoText(he.meta.description),
     "",
     "David Morgenstern is a photographer, copywriter and AI systems builder based in Jerusalem, " +
-      "photographing families, events, portraits and businesses across Israel, in Hebrew or English. " +
-      "Known for the principle \"there are no unphotogenic people\" and the belief that a good photo starts with feeling good. " +
+      "who photographs people who don't like being photographed, couples and families, and writes for businesses, in Hebrew or English. " +
+      "His line: \"I make people photogenic and businesses in demand.\" He believes a good photo starts with feeling good. " +
       cleanSeoText(en.meta.description),
     "",
-    "## Services",
-    ...categories,
+    "## What you can book (prices include VAT)",
+    ...en.offers.items.map(
+      (o) => `- ${cleanSeoText(o.name)} (${o.price}): ${cleanSeoText(o.tagline)} ${o.includes.map(cleanSeoText).join("; ")}.`
+    ),
+    `- Business projects (ads, sales messaging, AI systems) and talks for companies: by conversation, ${base}/en/business`,
     "",
-    "## Services (English)",
+    "## Portfolio",
     ...categoriesEn,
     "",
-    "Photography is what can be booked through this site today. David also writes copy and builds AI tools, but these are not offered as public services on the site.",
-    "Price: set per job once the needs are clear, in a written proposal that lists scope, deliverables and delivery date. There is no public price list.",
-    "Today David photographs the jobs himself.",
+    "David does not photograph weddings or events. He photographs every session himself.",
     "",
     "## How it works",
     ...he.home.howItWorks.steps.map(

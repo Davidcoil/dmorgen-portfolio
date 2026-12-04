@@ -98,8 +98,8 @@ export function siteGraphJsonLd({ lang, dict }: { lang: Locale; dict: Dictionary
         worksFor: { "@id": id.business },
         homeLocation: { "@type": "City", name: he ? "ירושלים" : "Jerusalem" },
         knowsAbout: he
-          ? ["צילום אירועים", "צילום בר מצווה", "צילום משפחה", "צילום פורטרטים", "צילום לעסקים", "קופירייטינג", "כלי AI"]
-          : ["Event photography", "Bar Mitzvah photography", "Family photography", "Portrait photography", "Business photography", "Copywriting", "AI tools"],
+          ? ["צילום אישי", "צילום פורטרטים", "צילום זוגות ומשפחות", "קופירייטינג", "שיווק ופרסום", "מערכות AI"]
+          : ["Personal portrait sessions", "Portrait photography", "Couple and family photography", "Copywriting", "Marketing and advertising", "AI systems"],
       },
     ],
   };
