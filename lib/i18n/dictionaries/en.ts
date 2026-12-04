@@ -448,7 +448,7 @@ export const en: Dictionary = {
       },
       {
         q: "Our kids won't cooperate.",
-        a: "Kids are adults in small packages. They need to arrive ready: well rested, well fed, and told what's going to happen. And you, go with the flow. Sometimes they still won't cooperate, and that's fine, they're kids. We'll find a way to get them on board. I'm with you.",
+        a: "Kids are adults in small packages. They need to arrive ready: well rested, well fed, and told what's going to happen. And you, go with the flow. Sometimes they still won't cooperate, and that's fine, they're kids. We'll find a way to get them on board. And if we can't, we'll try another day. I'm with you.",
       },
       {
         q: "How many photos do we get?",
@@ -465,6 +465,10 @@ export const en: Dictionary = {
       {
         q: "Can we move the date?",
         a: "You can move the date once at no cost, up to 7 days before. Cancellation follows Israeli consumer protection law.",
+      },
+      {
+        q: "What if it rains?",
+        a: "Rain, illness, or a day the kids just aren't with us: we pick a new date, once, at no extra charge.",
       },
       {
         q: "Can I buy it as a gift?",
