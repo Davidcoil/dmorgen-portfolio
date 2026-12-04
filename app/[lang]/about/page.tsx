@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/seo/meta";
 import { defaultLocale, locales, type Locale } from "@/lib/i18n/config";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Wall } from "@/components/home/wall";
+import { Voices } from "@/components/home/voices";
 
 type LangParams = { params: Promise<{ lang: string }> };
 
@@ -31,7 +31,8 @@ export default async function AboutPage({ params }: LangParams) {
   const t = dict.about;
 
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-36 pb-24 md:pt-44 md:pb-32">
+    <>
+    <div className="mx-auto max-w-6xl px-6 pt-12 pb-24 md:pt-20 md:pb-32">
       <SectionHeading level="h1" eyebrow={t.eyebrow} title={t.title} />
 
       <div className="mt-14 grid items-start gap-12 md:grid-cols-5 md:gap-16">
@@ -85,7 +86,7 @@ export default async function AboutPage({ params }: LangParams) {
             </Button>
             <Link
               href={`/${locale}/contact`}
-              className="inline-flex h-14 items-center justify-center rounded-full border border-foreground/30 px-10 text-base font-semibold text-foreground transition-all duration-300 hover:border-foreground hover:bg-foreground hover:text-background"
+              className="inline-flex h-14 items-center justify-center border border-foreground/30 px-8 text-base font-semibold text-foreground transition-all duration-300 hover:border-foreground hover:bg-foreground hover:text-background"
             >
               {t.ctaSecondary}
             </Link>
@@ -93,10 +94,8 @@ export default async function AboutPage({ params }: LangParams) {
         </div>
       </div>
 
-      <div className="mt-24 border-t border-border pt-16">
-        <SectionHeading eyebrow={dict.home.wall.eyebrow} title={dict.home.wall.title} />
-        <Wall dict={dict} compact />
-      </div>
     </div>
+    <Voices lang={locale} dict={dict} pick={[0, 1, 2, 3]} />
+    </>
   );
 }

@@ -32,7 +32,7 @@ export default async function GalleriesPage({ params }: LangParams) {
   const dict = await getDictionary(locale);
 
   return (
-    <div className="mx-auto max-w-6xl px-6 pt-36 pb-24 md:pt-44 md:pb-32">
+    <div className="mx-auto max-w-6xl px-6 pt-12 pb-24 md:pt-20 md:pb-32">
       <SectionHeading
         level="h1"
         eyebrow={dict.nav.galleries}
@@ -57,7 +57,7 @@ export default async function GalleriesPage({ params }: LangParams) {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>
-                <p className="text-xs font-semibold tracking-[0.25em] text-champagne-600">
+                <p className="text-sm text-muted-foreground">
                   {meta.tagline}
                 </p>
                 <h3 className="mt-3 font-display text-3xl text-foreground transition-colors group-hover:text-champagne-600 md:text-4xl">
@@ -89,7 +89,7 @@ export default async function GalleriesPage({ params }: LangParams) {
         })}
       </div>
 
-      <CtaSection lang={locale} dict={dict} copy={dict.galleries.cta} />
+      <CtaSection lang={locale} copy={dict.galleries.cta} />
     </div>
   );
 }

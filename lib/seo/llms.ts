@@ -56,7 +56,7 @@ export async function buildLlmsTxt(): Promise<string> {
   return [
     "# David Morgenstern (דוד מורגנשטרן)",
     "",
-    "> " + cleanSeoText(he.hero.title) + " " + cleanSeoText(he.hero.subtitle),
+    "> " + cleanSeoText(he.hero.title) + " " + cleanSeoText(he.objection.feel),
     "",
     cleanSeoText(he.meta.description),
     "",
@@ -67,9 +67,11 @@ export async function buildLlmsTxt(): Promise<string> {
     "",
     "## What you can book (prices include VAT)",
     ...en.offers.items.map(
-      (o) => `- ${cleanSeoText(o.name)} (${o.price}): ${cleanSeoText(o.tagline)} ${o.includes.map(cleanSeoText).join("; ")}.`
+      (o) => `- ${cleanSeoText(o.name)} (${o.price} incl. VAT): ${[o.length, o.where, o.gets].map(cleanSeoText).join(" ")}`
     ),
-    `- Business projects (ads, sales messaging, AI systems) and talks for companies: by conversation, ${base}/en/business`,
+    `- Business work (ads, emails and landing pages, sales messaging, AI systems): starts with a conversation, ${base}/en/business`,
+    cleanSeoText(en.offers.compare.payment),
+    cleanSeoText(en.offers.compare.terms),
     "",
     "## Portfolio",
     ...categoriesEn,
@@ -77,9 +79,8 @@ export async function buildLlmsTxt(): Promise<string> {
     "David does not photograph weddings or events. He photographs every session himself.",
     "",
     "## How it works",
-    ...he.home.howItWorks.steps.map(
-      (step, i) => `${i + 1}. ${cleanSeoText(step.title)}: ${cleanSeoText(step.text)}`
-    ),
+    cleanSeoText(en.contact.subtitle),
+    ...en.offers.portrait.steps.map((step, i) => `${i + 1}. ${cleanSeoText(step.title)}: ${cleanSeoText(step.text)}`),
     "",
     "## Contact",
     "- Phone / WhatsApp: +972-52-555-5970",
@@ -137,16 +138,13 @@ export async function buildLlmsFullTxt(): Promise<string> {
     "",
     "## Galleries in detail",
     categoryDetails,
-    "## How it works",
-    ...he.home.howItWorks.steps.map(
-      (item) => `- **${cleanSeoText(item.title)}**: ${cleanSeoText(item.text)}`
-    ),
+    "## הבוקר, שלב אחר שלב",
+    ...he.offers.portrait.steps.map((item) => `- **${cleanSeoText(item.title)}**: ${cleanSeoText(item.text)}`),
     "",
     "## For businesses",
-    cleanSeoText(he.home.corporate.subtitle),
-    ...he.home.corporate.services.map(
-      (s) => `- **${cleanSeoText(s.title)}**: ${cleanSeoText(s.text)}`
-    ),
+    cleanSeoText(he.business.pov),
+    ...he.business.does.map((d) => `- ${cleanSeoText(d)}`),
+    ...he.business.start.map((d, i) => `${i + 1}. ${cleanSeoText(d)}`),
     "",
     "## Contact",
     cleanSeoText(he.contact.subtitle),

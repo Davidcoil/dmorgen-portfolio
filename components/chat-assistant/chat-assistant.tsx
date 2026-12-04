@@ -147,6 +147,7 @@ export function ChatAssistant({
       <motion.button
         type="button"
         onClick={toggle}
+        data-chat-fab=""
         aria-label={open ? chat.closeLabel : chat.fabLabel}
         whileTap={{ scale: 0.9 }}
         className={cn(

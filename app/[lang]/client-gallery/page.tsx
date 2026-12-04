@@ -38,7 +38,7 @@ export default async function ClientGalleryPage({ params }: LangParams) {
   const url = siteConfig.bchiraUrl;
 
   return (
-    <div className="pt-28 md:pt-32">
+    <div className="pt-12 md:pt-20">
       <div className="mx-auto max-w-4xl px-6 pb-10 text-center">
         <SectionHeading
           eyebrow={t.eyebrow}

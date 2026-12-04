@@ -74,7 +74,7 @@ export default async function CategoryPage({ params }: PageParams) {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pt-36 pb-24 md:pt-44 md:pb-32">
+    <div className="mx-auto max-w-7xl px-6 pt-12 pb-24 md:pt-20 md:pb-32">
       <JsonLdScript data={jsonLd} />
       <JsonLdScript
         data={breadcrumbJsonLd([
@@ -107,7 +107,6 @@ export default async function CategoryPage({ params }: PageParams) {
 
       <CtaSection
         lang={locale}
-        dict={dict}
         copy={{ ...dict.galleries.cta, primary: meta.cta }}
       />
     </div>

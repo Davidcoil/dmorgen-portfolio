@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Secular_One, Rubik } from "next/font/google";
+import { Frank_Ruhl_Libre, Assistant } from "next/font/google";
 import "../globals.css";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import {
@@ -15,21 +15,19 @@ import { JsonLdScript } from "@/lib/seo/json-ld-script";
 import { siteGraphJsonLd } from "@/lib/seo/jsonld";
 import { Analytics } from "@vercel/analytics/next";
 
-/* דיספליי גיאומטרי בטוח לכותרות — Secular One: עוצמה, יציבות, מודרניות.
-   משקל יחיד 400 (כבד מטבעו) — היררכיה דרך גודל, לא דרך משקל.
-   סנס שקט לגוף — Rubik. */
-const fontSecular = Secular_One({
+/* Frank Ruhl Libre לכותרות (סריף עברי עריכתי), Assistant לגוף. שתיהן עם עברית ולטינית. */
+const fontFrank = Frank_Ruhl_Libre({
   subsets: ["hebrew", "latin"],
-  variable: "--font-secular",
+  variable: "--font-frank",
   display: "swap",
-  weight: "400",
+  weight: ["300", "400", "500"],
 });
 
-const fontRubik = Rubik({
+const fontAssistant = Assistant({
   subsets: ["hebrew", "latin"],
-  variable: "--font-rubik",
+  variable: "--font-assistant",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "600"],
 });
 
 export function generateStaticParams() {
@@ -99,14 +97,20 @@ export default async function LangLayout({
     <html
       lang={locale}
       dir={isRtlLocale(locale) ? "rtl" : "ltr"}
-      className={`${fontRubik.variable} ${fontSecular.variable}`}
+      className={`${fontAssistant.variable} ${fontFrank.variable}`}
     >
       <body className="min-h-screen bg-background text-foreground">
+        <a
+          href="#main"
+          className="absolute -start-[999px] top-0 z-[70] bg-foreground px-4 py-2.5 text-background focus:start-4"
+        >
+          {dict.nav.skip}
+        </a>
         <JsonLdScript
           data={siteGraphJsonLd({ lang: locale, dict })}
         />
         <SiteHeader lang={locale} dict={dict} />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <SiteFooter lang={locale} dict={dict} />
         <ChatAssistant lang={locale} chat={dict.chat} />
         {/* מדידת ביקורים בלי עוגיות (Vercel Web Analytics). מקור ההגעה, כולל chatgpt.com, מופיע בלוח. */}

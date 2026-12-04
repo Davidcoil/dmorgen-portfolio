@@ -1,7 +1,7 @@
 /* ============================================================================
  * בסיס הידע של עוזר הצ'אט: תשובות דו-לשוניות לפי כוונה (intent).
  *
- * מבנה ההצעות (4.12.2026): פוטוגני ₪2,400, פוטוגני ומבוקש ₪3,900, זוג או משפחה ₪4,000.
+ * מבנה ההצעות (4.12.2026): פורטרט אישי ₪2,400, פורטרט ומילים ₪3,900, זוג או משפחה ₪4,000.
  * עובדות רק מתוך המילון (offers, faq). בלי אירועים, בלי חתונות, בלי פרטים משפחתיים.
  * כל מסלול נגמר בדרך ודאית להגיע לדוד: טופס, וואטסאפ, טלפון, או מספר שהושאר כאן.
  * ========================================================================== */
@@ -113,8 +113,8 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["portrait", "personal branding", "profile photo", "headshot", "photogenic"],
       },
       answer: L(
-        "פוטוגני: צילום אישי למי שלא אוהב להצטלם. שעה וחצי בבוקר של יום חול, רואים את התמונות על מסך כבר בזמן הצילום, ובוחרים יחד 12 תמונות. ₪2,400.",
-        "Photogenic: a personal session for people who don't like being photographed. 90 minutes on a weekday morning, you see the photos on a screen while you shoot, and you choose 12 together. ₪2,400."
+        "פורטרט אישי: למי שלא אוהב להצטלם. בערך 90 דקות בבוקר של יום חול, בפינה שקטה ומוצלת בירושלים. דוד מכוון כל הזמן, ובסוף בוחרים יחד 12 תמונות, ערוכות תוך שבוע. ₪2,400 כולל מע״מ.",
+        "Personal portrait: for people who don't like being photographed. About 90 minutes on a weekday morning, at a quiet shaded spot in Jerusalem. David guides you the whole time, and at the end you choose 12 photos together, edited within a week. ₪2,400 incl. VAT."
       ),
       actions: [
         { label: L("להזמנה", "Book"), href: inLang("/contact?offer=photogenic"), primary: true },
@@ -128,8 +128,8 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["business", "branding", "corporate", "team", "conference", "headshots", "linkedin", "company", "marketing"],
       },
       answer: L(
-        "לעצמאים: פוטוגני ומבוקש, התמונות וגם הטקסטים לאתר ולפרופילים, ₪3,900. לעסקים: מודעות, מסרים לצוות המכירות ומערכות AI, דרך שיחה. ולחברות: הרצאה על איך להיראות טוב בכל תמונה.",
-        "For freelancers: Photogenic & In Demand, the photos plus the words for your website and profiles, ₪3,900. For businesses: ads, sales messaging and AI systems, through a conversation. For companies: a talk on looking good in every photo."
+        "לעצמאים: פורטרט ומילים, התמונות וגם טקסט ״אודות״ ושורה לפרופילים, ₪3,900. לעסקים: מודעות, מיילים ודפי נחיתה, מסרים לצוותי מכירה ומערכות AI. מתחילים בשיחה.",
+        "For freelancers: Portrait and words, the photos plus an About text and a profile line, ₪3,900. For businesses: ads, emails and landing pages, sales messaging and AI systems. It starts with a conversation."
       ),
       actions: [
         { label: L("לעסקים", "For businesses"), href: inLang("/business"), primary: true },
@@ -143,8 +143,8 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["price", "cost", "how much", "pricing", "package", "rate", "rates", "quote"],
       },
       answer: L(
-        "פוטוגני (צילום אישי): ₪2,400. פוטוגני ומבוקש (עם טקסטים לעצמאים): ₪3,900. זוג או משפחה: ₪4,000. המחירים כוללים מע\"מ. פרויקטים לעסקים והרצאות: לפי שיחה.",
-        "Photogenic (personal session): ₪2,400. Photogenic & In Demand (with words for freelancers): ₪3,900. Couple or family: ₪4,000. Prices include VAT. Business projects and talks: after a conversation."
+        "פורטרט אישי: ₪2,400. פורטרט ומילים (עם טקסטים לעצמאים): ₪3,900. זוג או משפחה: ₪4,000. המחירים כוללים מע״מ. עבודה לעסקים: מתחילים בשיחה.",
+        "Personal portrait: ₪2,400. Portrait and words (with words for freelancers): ₪3,900. Couple or family: ₪4,000. Prices include VAT. Business work: it starts with a conversation."
       ),
       actions: [
         { label: L("מה כלול בכל צילום", "What each session includes"), href: inLang("/sessions"), primary: true },
@@ -173,8 +173,8 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["delivery", "how long", "turnaround", "ready", "editing", "when will"],
       },
       answer: L(
-        "צילום אישי: 12 התמונות שבחרתם, ערוכות, תוך שבוע. פוטוגני ומבוקש: הכול תוך 10 ימים. זוג או משפחה: גלריה ערוכה תוך 10 ימים.",
-        "Personal session: the 12 photos you chose, edited, within a week. Photogenic & In Demand: everything within 10 days. Couple or family: an edited gallery within 10 days."
+        "פורטרט אישי: 12 התמונות שבחרתם, ערוכות, תוך שבוע. פורטרט ומילים: הכול תוך 10 ימים. זוג או משפחה: גלריה ערוכה תוך 10 ימים.",
+        "Personal session: the 12 photos you chose, edited, within a week. Portrait and words: everything within 10 days. Couple or family: an edited gallery within 10 days."
       ),
     },
     {

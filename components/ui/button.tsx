@@ -7,12 +7,12 @@ import { cn } from "@/lib/utils";
    primary: דיו עם טקסט נייר · secondary: מסגרת דקה · link: קו תחתון עריכתי. */
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-foreground text-background hover:bg-champagne-600",
+          "bg-primary text-primary-foreground hover:bg-champagne-700",
         secondary:
           "border border-foreground/25 text-foreground hover:border-foreground hover:bg-foreground hover:text-background",
         ghost: "text-muted-foreground hover:text-foreground hover:bg-champagne-400/10",
@@ -21,7 +21,7 @@ const buttonVariants = cva(
       size: {
         default: "h-11 px-7",
         sm: "h-9 px-5 text-xs",
-        lg: "h-14 px-10 text-base",
+        lg: "h-13 px-8 text-base",
         icon: "h-10 w-10",
       },
     },

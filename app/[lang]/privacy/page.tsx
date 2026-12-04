@@ -141,7 +141,7 @@ export default async function PrivacyPage({ params }: LangParams) {
   const c = content[locale];
 
   return (
-    <div className="mx-auto max-w-3xl px-6 pt-36 pb-24 md:pt-44 md:pb-32">
+    <div className="mx-auto max-w-3xl px-6 pt-12 pb-24 md:pt-20 md:pb-32">
       <h1 className="font-display text-4xl text-foreground md:text-5xl">{c.title}</h1>
       <p className="mt-3 text-xs tracking-wide text-muted-foreground">
         {locale === "he" ? "עודכן: " : "Updated: "}
