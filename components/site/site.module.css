@@ -22,12 +22,6 @@
   max-width: 36ch;
   margin: 18px 0 0;
 }
-.cap {
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: var(--color-muted-foreground);
-  margin-top: 8px;
-}
 .num {
   font-variant-numeric: tabular-nums lining-nums;
   font-weight: 600;
@@ -214,9 +208,6 @@
   max-height: 520px;
   object-fit: cover;
   object-position: 50% 22%;
-}
-.heroPhoto figcaption {
-  padding: 0 20px;
 }
 .words {
   padding: 14px 20px 0;
@@ -507,27 +498,12 @@
 }
 .demoBar {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
   padding-bottom: 10px;
   border-bottom: 1px solid #333;
 }
 .demoBar h3 {
   font-size: 1.2rem;
   margin: 0;
-}
-.demoPlay {
-  min-height: 44px;
-  padding: 0 14px;
-  background: none;
-  border: 1px solid #555;
-  color: var(--color-night-text);
-  cursor: pointer;
-  font-size: 0.95rem;
-}
-.demoPlay:hover {
-  border-color: var(--color-night-text);
 }
 .demo ol {
   list-style: none;
@@ -537,14 +513,9 @@
 .demo li {
   padding: 14px 0;
   border-bottom: 1px solid #2a2a2a;
-  opacity: 0.3;
-  transition: opacity 0.4s;
 }
 .demo li:last-child {
   border-bottom: 0;
-}
-.demo li.on {
-  opacity: 1;
 }
 .demoT {
   font-size: 0.875rem;
@@ -577,7 +548,6 @@
   background: var(--color-background);
   color: var(--color-foreground);
   border-inline-start-color: var(--color-primary);
-  min-height: 7.2em;
 }
 .draftLbl {
   display: block;
@@ -592,11 +562,6 @@
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid #333;
-}
-@media (prefers-reduced-motion: reduce) {
-  .demo li {
-    transition: none;
-  }
 }
 
 /* ---------- voices + about ---------- */
@@ -786,6 +751,7 @@
 }
 .flow {
   flex: 1;
+  min-height: 0;
   overflow: auto;
   padding: 28px 20px 24px;
 }
@@ -1039,6 +1005,77 @@
   overflow: hidden;
 }
 
+/* ---------- contact: first choice ---------- */
+.choose {
+  display: grid;
+  gap: 56px;
+}
+.choose .h2 {
+  font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem);
+}
+.choose p {
+  max-width: 46ch;
+  margin: 10px 0 0;
+}
+.pick {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  border-top: 1px solid var(--color-border);
+}
+.pick li {
+  border-bottom: 1px solid var(--color-border);
+}
+.pick a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 16px 4px;
+  text-decoration: none;
+}
+.pick a:hover .optN {
+  color: var(--color-primary);
+}
+.pick .optD {
+  grid-column: 1 / -1;
+}
+.choose .buy {
+  margin-top: 20px;
+}
+
+/* ---------- galleries index ---------- */
+.gals {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 56px;
+}
+.gal {
+  display: block;
+  text-decoration: none;
+}
+.gal img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.gal h2 {
+  font: 400 clamp(1.8rem, 1.4rem + 1.6vw, 2.4rem) / 1.15 var(--font-display);
+  margin: 18px 0 6px;
+}
+.gal p {
+  margin: 0;
+  max-width: 40ch;
+}
+.gal:hover h2 {
+  color: var(--color-primary);
+}
+.gal .link {
+  margin-top: 6px;
+}
+
 /* ---------- wide ---------- */
 @media (min-width: 900px) {
   .top {
@@ -1090,9 +1127,6 @@
     min-height: 560px;
     max-height: 920px;
   }
-  .heroPhoto figcaption {
-    padding: 0;
-  }
   .me {
     margin-top: 30px;
     grid-template-columns: 88px 1fr;
@@ -1128,9 +1162,8 @@
     font-size: 1.55rem;
   }
   .objection .feel {
-    grid-column: 9 / -1;
-    align-self: end;
-    margin-top: 0;
+    grid-column: 1 / span 7;
+    margin-top: 40px;
     font-size: 2rem;
   }
 
@@ -1264,12 +1297,29 @@
   .bar {
     display: none;
   }
+  .choose {
+    grid-template-columns: 7fr 5fr;
+    column-gap: 80px;
+    align-items: start;
+  }
+  .gals {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .three {
+    grid-template-columns: repeat(3, 1fr);
+  }
 
   .talk {
     width: 620px;
-    height: min(820px, 92vh);
+    height: fit-content;
+    max-height: none;
     margin: auto;
     border: 1px solid var(--color-border);
+  }
+  .talkIn {
+    height: auto;
+    max-height: min(820px, 92vh);
   }
   .flow {
     padding: 32px 32px 24px;

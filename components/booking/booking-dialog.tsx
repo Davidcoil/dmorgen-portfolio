@@ -59,7 +59,8 @@ export function BookingDialog({
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
   const [sending, setSending] = useState(false);
-  const [error, setError] = useState("");
+  // שגיאה אחת בכל פעם, ליד השדה שלה (at = id של השדה או של קבוצת הבחירה)
+  const [error, setError] = useState<{ msg: string; at: string } | null>(null);
 
   const step: Step = done ?? FLOWS[flow][i];
   const kind = flow === "biz" ? "business" : offer === 2 ? "family" : "portrait";
@@ -78,16 +79,29 @@ export function BookingDialog({
   };
   const chosenLabels = [...dates].sort().map(label);
 
-  function validate(st: Step): string {
-    if (st === "pick") return offer === null ? t.pickError : "";
-    if (st === "dates") return dates.length >= 2 ? "" : t.datesError;
-    if (st === "biz") return bizName.trim() && bizProblem.trim() ? "" : t.bizError;
-    if (st === "contact") {
-      if (!name.trim()) return t.nameError;
-      if (phone.replace(/\D/g, "").length < 9) return t.phoneError;
+  function validate(st: Step): { msg: string; at: string } | null {
+    if (st === "pick" && offer === null) return { msg: t.pickError, at: "bk-pick" };
+    if (st === "dates" && dates.length < 2) return { msg: t.datesError, at: "bk-dates" };
+    if (st === "biz") {
+      if (!bizName.trim()) return { msg: t.bizError, at: "bk-biz" };
+      if (!bizProblem.trim()) return { msg: t.bizError, at: "bk-problem" };
     }
-    return "";
+    if (st === "contact") {
+      if (!name.trim()) return { msg: t.nameError, at: "bk-name" };
+      if (phone.replace(/\D/g, "").length < 9) return { msg: t.phoneError, at: "bk-phone" };
+    }
+    return null;
   }
+
+  // השגיאה של שדה: מוצגת מתחתיו ומקושרת אליו
+  const invalid = (id: string) =>
+    error?.at === id ? { "aria-invalid": true as const, "aria-describedby": `${id}-err` } : {};
+  const errFor = (id: string) =>
+    error?.at === id ? (
+      <p className={s.err} id={`${id}-err`} role="alert">
+        {error.msg}
+      </p>
+    ) : null;
 
   // שגיאה שמוצגת נעלמת ברגע שהתיקון נעשה
   useEffect(() => {
@@ -110,13 +124,13 @@ export function BookingDialog({
     setBizName("");
     setBizProblem("");
     setMessage("");
-    setError("");
+    setError(null);
   }
 
   function openWith(key: string, from: HTMLElement | null) {
     opener.current = from;
     if (done) reset();
-    setError("");
+    setError(null);
     if (key === "business") {
       setFlow("biz");
       setI(0);
@@ -207,10 +221,11 @@ export function BookingDialog({
 
   function next() {
     if (done) return ref.current?.close();
-    const msg = validate(step);
-    setError(msg);
-    if (msg) {
-      if (step === "contact") document.getElementById(name.trim() ? "bk-phone" : "bk-name")?.focus();
+    const err = validate(step);
+    setError(err);
+    if (err) {
+      const el = document.getElementById(err.at);
+      (el?.matches("input, textarea") ? el : el?.querySelector<HTMLElement>("input:not(:disabled)"))?.focus();
       return;
     }
     if (step === "message") return void send();
@@ -267,7 +282,7 @@ export function BookingDialog({
               <div className={s.st}>
                 <h2 tabIndex={-1}>{t.pickTitle}</h2>
                 <p className={s.hint}>{t.pickHint}</p>
-                <fieldset className={s.opts}>
+                <fieldset className={s.opts} id="bk-pick" role="radiogroup" {...invalid("bk-pick")}>
                   <legend className="sr-only">{t.pickTitle}</legend>
                   {items.map((o, idx) => (
                     <label className={s.opt} key={o.slug}>
@@ -289,6 +304,7 @@ export function BookingDialog({
                     </label>
                   ))}
                 </fieldset>
+                {errFor("bk-pick")}
                 <p className={s.terms}>{dict.offers.compare.terms}</p>
               </div>
             )}
@@ -306,7 +322,11 @@ export function BookingDialog({
                   </button>
                 </div>
                 <p className={s.hint}>{kind === "family" ? t.datesHintFamily : t.datesHintPortrait}</p>
-                <fieldset className={s.opts}>
+                <fieldset
+                  className={s.opts}
+                  id="bk-dates"
+                  aria-describedby={error?.at === "bk-dates" ? "bk-dates-err" : undefined}
+                >
                   <legend className="sr-only">{t.datesTitle}</legend>
                   <div className={`${s.week} ${cols === 6 ? s.c6 : s.c5}`} aria-hidden="true">
                     {t.weekdays.slice(0, cols).map((d) => (
@@ -339,6 +359,7 @@ export function BookingDialog({
                     ) : null
                   )}
                 </fieldset>
+                {errFor("bk-dates")}
                 <button type="button" className={s.link} onClick={() => setWeeks((w) => w + 2)}>
                   {t.moreDates}
                 </button>
@@ -369,11 +390,19 @@ export function BookingDialog({
                     autoComplete="organization"
                     value={bizName}
                     onChange={(e) => setBizName(e.target.value)}
+                    {...invalid("bk-biz")}
                   />
+                  {errFor("bk-biz")}
                 </div>
                 <div className={s.field}>
                   <label htmlFor="bk-problem">{t.bizProblem}</label>
-                  <textarea id="bk-problem" value={bizProblem} onChange={(e) => setBizProblem(e.target.value)} />
+                  <textarea
+                    id="bk-problem"
+                    value={bizProblem}
+                    onChange={(e) => setBizProblem(e.target.value)}
+                    {...invalid("bk-problem")}
+                  />
+                  {errFor("bk-problem")}
                 </div>
               </div>
             )}
@@ -384,7 +413,14 @@ export function BookingDialog({
                 <p className={s.hint}>{t.contactHint}</p>
                 <div className={s.field}>
                   <label htmlFor="bk-name">{t.name}</label>
-                  <input id="bk-name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+                  <input
+                    id="bk-name"
+                    autoComplete="name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    {...invalid("bk-name")}
+                  />
+                  {errFor("bk-name")}
                 </div>
                 <div className={s.field}>
                   <label htmlFor="bk-phone">{t.phone}</label>
@@ -396,8 +432,9 @@ export function BookingDialog({
                     dir="ltr"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    aria-invalid={error === t.phoneError || undefined}
+                    {...invalid("bk-phone")}
                   />
+                  {errFor("bk-phone")}
                 </div>
                 {flow === "biz" && (
                   <div className={s.field}>
@@ -484,9 +521,6 @@ export function BookingDialog({
               </div>
             )}
 
-            <p className={s.err} role="alert">
-              {error}
-            </p>
           </form>
         </div>
 
@@ -496,7 +530,7 @@ export function BookingDialog({
             type="button"
             style={{ visibility: !done && i > 0 ? "visible" : "hidden" }}
             onClick={() => {
-              setError("");
+              setError(null);
               setI(Math.max(0, i - 1));
             }}
           >

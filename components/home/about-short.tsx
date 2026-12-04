@@ -29,7 +29,6 @@ export function AboutShort({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             sizes="(min-width: 900px) 420px, 100vw"
             alt={t.imageAlt}
           />
-          <figcaption className={s.cap}>{t.caption}</figcaption>
         </figure>
       </div>
     </section>

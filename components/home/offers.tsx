@@ -44,7 +44,6 @@ export function PortraitOffer({ lang, dict }: Props) {
             sizes="(min-width: 900px) 520px, 50vw"
             alt={t.photo1Alt}
           />
-          <figcaption className={s.cap}>{t.photo1Caption}</figcaption>
         </figure>
         <div className={s.flagSteps}>
           <ol className={s.steps} aria-label={t.stepsLabel}>
@@ -65,7 +64,6 @@ export function PortraitOffer({ lang, dict }: Props) {
             sizes="(min-width: 900px) 420px, 50vw"
             alt={t.photo2Alt}
           />
-          <figcaption className={s.cap}>{t.photo2Caption}</figcaption>
         </figure>
         <div className={s.flagQuote}>
           <Quote lang={lang} item={dict.voices.items[2]} className={s.quote} />
@@ -91,7 +89,6 @@ export function OtherOffers({ lang, dict }: Props) {
               sizes="(min-width: 900px) 560px, 100vw"
               alt={t.words.photoAlt}
             />
-            <figcaption className={s.cap}>{t.words.photoCaption}</figcaption>
           </figure>
           <h2 className={s.h2} id="words-h">
             {words.name}
@@ -109,7 +106,6 @@ export function OtherOffers({ lang, dict }: Props) {
               sizes="(min-width: 900px) 560px, 100vw"
               alt={t.family.photoAlt}
             />
-            <figcaption className={s.cap}>{t.family.photoCaption}</figcaption>
           </figure>
           <h2 className={s.h2} id="family-h">
             {family.name}

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/i18n/config";
+import s from "@/components/site/site.module.css";
 
-/* סגירה לעמודי הגלריות: כותרת, משפט, כפתור לחלון ההזמנה. */
+/* סגירה לעמודי הגלריות: מובילה לשלוש ההצעות, עם מחיר ומה מקבלים. */
 export function CtaSection({
   lang,
   copy,
@@ -11,12 +11,18 @@ export function CtaSection({
   copy: { title: string; subtitle: string; primary: string };
 }) {
   return (
-    <section className="mt-24 border-t border-border pt-14 md:mt-32">
-      <h2 className="max-w-2xl text-4xl leading-tight text-foreground md:text-5xl">{copy.title}</h2>
-      <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">{copy.subtitle}</p>
-      <Button asChild size="lg" className="mt-8">
-        <Link href={`/${lang}/contact`}>{copy.primary}</Link>
-      </Button>
+    <section className={s.section} aria-labelledby="cta-h">
+      <div className={s.wrap}>
+        <h2 className={s.h2} id="cta-h">
+          {copy.title}
+        </h2>
+        <p className={s.lead}>{copy.subtitle}</p>
+        <div className={s.buy}>
+          <Link className={s.btn} href={`/${lang}/sessions`}>
+            {copy.primary}
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }

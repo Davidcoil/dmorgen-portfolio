@@ -48,7 +48,6 @@ export const en: Dictionary = {
     titleEm: "photogenic",
     titleAfter: "and businesses in demand.",
     imageAlt: "A woman with a fringe and a white coat looking straight at the camera, light background",
-    caption: "A woman in a white coat, on a light background.",
     me: "I'm David Morgenstern. In Jerusalem I photograph people who don't like being photographed, and I help businesses with words and systems.",
     meAlt: "David Morgenstern, smiling, in round glasses",
     doorsLabel: "Where to next",
@@ -120,20 +119,16 @@ export const en: Dictionary = {
         },
       ],
       photo1Alt: "A man in round glasses and a white turtleneck, soft side light on a dark background",
-      photo1Caption: "A man in a white turtleneck, in side light.",
       photo2Alt: "A woman resting her head on her hands and looking to the side, grey blue background",
-      photo2Caption: "A woman in a dark top, on a blue background.",
     },
     pairLabel: "Two more ways to work together",
     words: {
       text: "For freelancers and professionals. Everything in the portrait morning, plus one thing: before the session we talk on the phone for twenty minutes about what you do and who it's for. Then I write.",
       photoAlt: "A man with a kippah and round glasses in a light blue shirt, in an office",
-      photoCaption: "A man in a light blue shirt, in an office.",
     },
     family: {
       text: "Parents and children, up to eight people, or just the two of you. In a place we choose together, anywhere in Israel for the same price. I open only two dates a month.",
       photoAlt: "A woman, a man and a boy hugging and smiling, with the Old City wall and the Tower of David behind them",
-      photoCaption: "A family hug, in front of the Tower of David.",
     },
     compare: {
       title: "The three options, side by side",
@@ -166,7 +161,6 @@ export const en: Dictionary = {
     soloLink: "Details on portrait and words",
     demo: {
       title: "How this website works",
-      replay: "Replay the demo",
       steps: [
         { label: "Step one", title: "An enquiry is sent from the site" },
         { label: "Step two", title: "It reaches me within seconds" },
@@ -214,7 +208,6 @@ export const en: Dictionary = {
     ],
     more: "A little more about me",
     imageAlt: "David Morgenstern smiling and taking a photo, outdoors, trees behind him",
-    caption: "David, with the camera.",
   },
   sessionsPage: {
     title: "You don't need to know how to be photographed.",
@@ -300,6 +293,8 @@ export const en: Dictionary = {
     callLabel: "Call:",
     barText: "A portrait morning in Jerusalem",
     barCta: "Save a morning",
+    barTextFamily: "A couple or family session",
+    barCtaFamily: "Choose a date",
   },
   galleries: {
     title: "See it in the pictures",
@@ -311,63 +306,55 @@ export const en: Dictionary = {
     prevImage: "Previous image",
     nextImage: "Next image",
     cta: {
-      title: "Need photography like this?",
-      subtitle: "Tell me the date, location and what matters to you. We'll see if it fits.",
-      primary: "Share the details",
+      title: "Want photos like these?",
+      subtitle: "Three sessions, each with the price, the time it takes and what you get, written up front.",
+      primary: "See the sessions",
     },
     categories: {
       events: {
         title: "Events",
         metaTitle: "Event and Bar Mitzvah Photography | David Morgenstern",
-        tagline: "Bar and Bat Mitzvahs | Brit ceremonies | Birthdays | Company events",
         description:
           "Bar and Bat Mitzvahs, brit ceremonies, birthdays and company events. Lots of people, lots happening at once. Knowing what to watch for matters.",
         intro:
           "At an event, people move, talk, celebrate and catch up. I can't be everywhere at once, so I find out in advance who matters and what you'd like to see in the pictures afterwards. Then I can focus on the work.",
-        cta: "Ask about event photography",
       },
       family: {
         title: "Family & children",
         metaTitle: "Family and Children's Photography | David Morgenstern",
-        tagline: "Family and children",
         description:
           "The photo where everyone looks at the camera, and the moments after they stop trying.",
         intro:
           "We all know how hard it can be to get everyone into one picture. I make sure we get that important family photo first, then we can move around, try different arrangements and let everyone loosen up. Nobody has to stand like a statue to look good.",
-        cta: "Ask about family photos",
       },
       portraits: {
         title: "Portraits",
         metaTitle: "Portrait Photography | David Morgenstern",
-        tagline: "Portraits and personal branding",
         description:
           "Being in front of a camera is not a test. I'll take care of direction, lighting and the photograph. You don't have to arrive knowing how to pose.",
         intro:
           "There are no unphotogenic people. Sometimes people simply haven't found a way they like seeing themselves in photos. That's where I come in: guiding, trying different light and angles, and making small changes until the pictures feel right.",
-        cta: "Ask about a portrait",
       },
       business: {
         title: "Business photography",
-        metaTitle: "Business Portraits and Event Photography | David Morgenstern",
-        tagline: "Business portraits | Company events | Marketing images",
+        metaTitle: "Business Portraits | David Morgenstern",
         description:
-          "Professional portraits, company events and marketing images, made with their audience in mind.",
+          "Professional portraits and marketing images, made with their audience in mind.",
         intro:
           "I start with how the images will be used. Who will see them? Where will they appear? What should people understand? Once we know that, we can plan how to photograph the people, the space and the work happening there.",
-        cta: "Ask about business photography",
       },
     },
   },
   about: {
-    eyebrow: "Nice to meet you",
     title: "I'm David Morgenstern.",
+    valuesLabel: "How I work",
     imageAlt: "David Morgenstern",
     paragraphs: [
       "I've been photographing people for years, and I still think carefully before every job about how to make the best photos I can. I like coming prepared: knowing who's involved, what matters to them, what the place is like and how to work with the light.",
       "Then I meet the actual people. Some are relaxed. Others are halfway through a stressful day and not exactly ready for pictures. I try to notice that quickly, adjust the pace and help. Sometimes a little direction is enough. Sometimes you have to help a happy moment happen before you can photograph it.",
-      "I especially enjoy family photos and portraits, where you can see how much people's comfort changes the picture. I often say that feeling good leads to better photos. At events, there's also the responsibility to pay attention to what's happening and make room for the people and moments that matter.",
+      "I especially enjoy family photos and portraits, where you can see how much people's comfort changes the picture. I often say that feeling good leads to better photos.",
       "You can't know everything about the day in advance. I make plans, but I don't get attached to them. If we need to change location, shorten the walk or focus on the essential shots first, that's what I'll do. The point isn't to impress you with photography talk. It's to give you pictures you'll love.",
-      "I also work with ideas, content and technology, and I enjoy finding better, simpler ways to get things done. Photography is one of the places those interests come together. It's also what you can book me for here.",
+      "I also work with ideas, content and technology, and I enjoy finding better, simpler ways to get things done. Photography is one of the places those interests come together.",
     ],
     values: [
       {
@@ -388,9 +375,11 @@ export const en: Dictionary = {
   },
   contact: {
     title: "What would you like to book?",
-    subtitle:
-      "Pick a session and two or three dates, at least three weeks from today. Your details come straight to me, and I get back to you to confirm the date. Nothing to pay until it's confirmed.",
-    open: "Choose a session and dates",
+    subtitle: "Choose what it's about, and your details come straight to me. I get back to you myself.",
+    photoTitle: "Photography",
+    photoHint: "Pick a session and two or three dates, at least three weeks from today. Nothing to pay until the date is confirmed.",
+    bizTitle: "Business",
+    bizText: "Words your customers have already said, and systems that do part of the work. It starts with a few words about the business.",
     direct: {
       title: "Prefer to message me directly?",
       phoneLabel: "Phone",
@@ -408,7 +397,6 @@ export const en: Dictionary = {
     newSiteNote: "This opens a separate website.",
   },
   footer: {
-    line: "Portraits, words and systems for businesses. Jerusalem.",
     rights: "All rights reserved",
     privacy: "Privacy policy",
     whatsapp: "WhatsApp",

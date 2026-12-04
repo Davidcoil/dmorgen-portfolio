@@ -6,9 +6,12 @@ import type { Locale } from "@/lib/i18n/config";
 import s from "@/components/site/site.module.css";
 
 /* סרגל הזמנה דק בטלפון (מוסתר במחשב ב-CSS). מופיע אחרי המסך הראשון,
-   ונעלם כשמשהו עם data-bar-hide על המסך (המסך הראשון, סקשן העסקים) או כשחלון ההזמנה פתוח. */
+   ונעלם כשמשהו עם data-bar-hide על המסך (המסך הראשון, סקשן העסקים, הפוטר) או כשחלון ההזמנה פתוח.
+   ליד ההצעה של זוג ומשפחה הוא מדבר על משפחה ופותח אותה ישר. */
 export function StickyBar({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const [show, setShow] = useState(false);
+  const [family, setFamily] = useState(false);
+  const t = dict.booking;
 
   useEffect(() => {
     const els = [...document.querySelectorAll("[data-bar-hide]")];
@@ -18,19 +21,34 @@ export function StickyBar({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       setShow(![...seen.values()].some(Boolean));
     });
     els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+
+    const fam = document.getElementById("family");
+    const fio = new IntersectionObserver(([e]) => setFamily(e.isIntersecting));
+    if (fam) fio.observe(fam);
+
+    return () => {
+      io.disconnect();
+      fio.disconnect();
+      delete document.documentElement.dataset.bar;
+    };
   }, []);
 
-  // צף הצ׳אט מתרומם מעל הסרגל כשהוא מוצג (globals.css)
+  // צף הצ׳אט מתחבא כשהסרגל מוצג (globals.css)
   useEffect(() => {
     document.documentElement.dataset.bar = show ? "on" : "off";
   }, [show]);
 
+  const slug = family ? "family" : "";
   return (
     <div className={`${s.bar} ${show ? s.show : ""}`} aria-hidden={!show}>
-      <span>{dict.booking.barText}</span>
-      <a className={s.btn} href={`/${lang}/contact`} data-book="" tabIndex={show ? 0 : -1}>
-        {dict.booking.barCta}
+      <span>{family ? t.barTextFamily : t.barText}</span>
+      <a
+        className={s.btn}
+        href={`/${lang}/contact${slug ? `?offer=${slug}` : ""}`}
+        data-book={slug}
+        tabIndex={show ? 0 : -1}
+      >
+        {family ? t.barCtaFamily : t.barCta}
       </a>
     </div>
   );

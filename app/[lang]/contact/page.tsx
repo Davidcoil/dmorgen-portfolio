@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
   return pageMeta(locale, "/contact", dict.seo.contactTitle, dict.seo.contactDescription, dict.meta.siteName, dict.hero.imageAlt);
 }
 
-/* צור קשר: פותח מיד את חלון ההזמנה (עם ?offer= אם הגיעו מהצעה), ומתחתיו דרכים ישירות. */
+/* צור קשר: בחירה ראשונה בין צילום (שלוש ההצעות) לעסק, דרכים ישירות, שאלות.
+   ?offer= (מכפתור של הצעה, או בלי JS) פותח את חלון ההזמנה ישר על ההצעה. */
 const OFFERS = ["photogenic", "photogenic-plus", "family", "business"];
 
 export default async function ContactPage({
@@ -56,13 +57,40 @@ export default async function ContactPage({
         <div className={s.wrap}>
           <h1 className={s.h1}>{t.title}</h1>
           <p>{t.subtitle}</p>
-          <div className={s.buy}>
-            <a className={s.btn} href={`/${locale}/contact${preselect ? `?offer=${preselect}` : ""}`} data-book={preselect}>
-              {t.open}
-            </a>
-          </div>
         </div>
       </div>
+
+      <section className={s.section} aria-label={t.title}>
+        <div className={`${s.wrap} ${s.choose}`}>
+          <div>
+            <h2 className={s.h2}>{t.photoTitle}</h2>
+            <p>{t.photoHint}</p>
+            <ul className={s.pick}>
+              {dict.offers.items.map((o) => (
+                <li key={o.slug}>
+                  <a href={`/${locale}/contact?offer=${o.slug}`} data-book={o.slug}>
+                    <span className={s.optN}>{o.name}</span>
+                    <span className={s.optP}>
+                      {o.price}
+                      <small>{dict.offers.vat}</small>
+                    </span>
+                    <span className={s.optD}>{o.summary}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className={s.h2}>{t.bizTitle}</h2>
+            <p>{t.bizText}</p>
+            <div className={s.buy}>
+              <a className={s.btn} href={`/${locale}/contact?offer=business`} data-book="business">
+                {dict.business.cta}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className={s.section} aria-labelledby="direct-h">
         <div className={s.wrap}>
@@ -103,7 +131,7 @@ export default async function ContactPage({
         </div>
       </section>
 
-      <BookingDialog lang={locale} dict={dict} autoOpen={preselect} />
+      <BookingDialog lang={locale} dict={dict} autoOpen={preselect || undefined} />
     </>
   );
 }

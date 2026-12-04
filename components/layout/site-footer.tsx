@@ -14,10 +14,11 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   ];
 
   return (
-    <footer className={s.foot}>
+    // data-bar-hide: סרגל ההזמנה בטלפון יורד כשהפוטר על המסך, כדי שלא יסתיר אותו
+    <footer className={s.foot} data-bar-hide="">
       <div className={`${s.wrap} ${s.footIn}`}>
         <span>
-          {dict.meta.siteName}. {dict.footer.line}
+          {dict.meta.siteName}. {dict.nav.tagline}.
         </span>
         <span className={s.footLinks}>
           {links.map((l) => (

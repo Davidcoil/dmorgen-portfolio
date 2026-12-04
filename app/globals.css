@@ -99,9 +99,9 @@
   }
 }
 
-/* צף הצ׳אט מתרומם מעל סרגל ההזמנה בטלפון (components/booking/sticky-bar.tsx) */
+/* בטלפון, כשסרגל ההזמנה מוצג, צף הצ׳אט מתחבא כדי שלא יעלו זה על זה (components/booking/sticky-bar.tsx) */
 @media (max-width: 899px) {
-  html[data-bar="on"] [data-chat-fab] {
-    bottom: 5rem;
+  html[data-bar="on"] [data-chat-fab]:not([aria-expanded="true"]) {
+    display: none;
   }
 }

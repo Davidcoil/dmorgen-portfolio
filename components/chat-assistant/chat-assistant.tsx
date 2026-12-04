@@ -149,6 +149,7 @@ export function ChatAssistant({
         onClick={toggle}
         data-chat-fab=""
         aria-label={open ? chat.closeLabel : chat.fabLabel}
+        aria-expanded={open}
         whileTap={{ scale: 0.9 }}
         className={cn(
           "fixed bottom-6 right-6 z-[70] flex h-14 w-14 items-center justify-center rounded-full",

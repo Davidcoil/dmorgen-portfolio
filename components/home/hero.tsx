@@ -17,7 +17,6 @@ export function Hero({ dict }: { dict: Dictionary }) {
           priority
           alt={t.imageAlt}
         />
-        <figcaption className={s.cap}>{t.caption}</figcaption>
       </figure>
       <div className={s.words}>
         <h1 className={s.h1}>

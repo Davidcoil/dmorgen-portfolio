@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageMeta } from "@/lib/seo/meta";
 import { defaultLocale, locales, type Locale } from "@/lib/i18n/config";
 import {
-  gallerySlugs,
+  galleryImages,
   getCategoryImages,
   type GalleryCategorySlug,
 } from "@/lib/content/galleries";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { CtaSection } from "@/components/home/cta-section";
 import { breadcrumbJsonLd, imageGalleryJsonLd } from "@/lib/seo/jsonld";
 import { JsonLdScript } from "@/lib/seo/json-ld-script";
 import { truncateDescription } from "@/lib/seo/text";
+import s from "@/components/site/site.module.css";
 
 type PageParams = { params: Promise<{ lang: string; category: string }> };
 
@@ -25,16 +24,15 @@ function resolveLocale(lang: string): Locale {
     : defaultLocale;
 }
 
+// כל קטגוריה שיש לה תמונות, גם כזו שלא מוצגת ברשימות (events), כדי שקישורים ישנים לא יישברו
+const allSlugs = Object.keys(galleryImages) as GalleryCategorySlug[];
+
 function resolveCategory(category: string): GalleryCategorySlug | null {
-  return (gallerySlugs as string[]).includes(category)
-    ? (category as GalleryCategorySlug)
-    : null;
+  return (allSlugs as string[]).includes(category) ? (category as GalleryCategorySlug) : null;
 }
 
 export function generateStaticParams() {
-  return locales.flatMap((lang) =>
-    gallerySlugs.map((category) => ({ lang, category }))
-  );
+  return locales.flatMap((lang) => allSlugs.map((category) => ({ lang, category })));
 }
 
 export async function generateMetadata({ params }: PageParams): Promise<Metadata> {
@@ -74,7 +72,7 @@ export default async function CategoryPage({ params }: PageParams) {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pt-12 pb-24 md:pt-20 md:pb-32">
+    <>
       <JsonLdScript data={jsonLd} />
       <JsonLdScript
         data={breadcrumbJsonLd([
@@ -83,32 +81,25 @@ export default async function CategoryPage({ params }: PageParams) {
           [meta.title, `/${locale}/galleries/${slug}`],
         ])}
       />
-      <Link
-        href={`/${locale}/galleries`}
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors duration-300 hover:text-primary"
-      >
-        <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
-        {dict.galleries.backToGalleries}
-      </Link>
-
-      <div className="mt-8">
-        <SectionHeading
-          level="h1"
-          align="start"
-          eyebrow={meta.tagline}
-          title={meta.title}
-          subtitle={meta.intro}
-        />
+      <div className={s.pageHead}>
+        <div className={s.wrap}>
+          <Link href={`/${locale}/galleries`} className={s.link}>
+            {dict.galleries.backToGalleries}
+          </Link>
+          <h1 className={s.h1} style={{ marginTop: 24 }}>
+            {meta.title}
+          </h1>
+          <p>{meta.intro}</p>
+        </div>
       </div>
 
-      <div className="mt-12">
-        <GalleryGrid images={images} lang={locale} dict={dict} />
-      </div>
+      <section className={s.section} aria-label={meta.title}>
+        <div className={s.wrap}>
+          <GalleryGrid images={images} lang={locale} dict={dict} />
+        </div>
+      </section>
 
-      <CtaSection
-        lang={locale}
-        copy={{ ...dict.galleries.cta, primary: meta.cta }}
-      />
-    </div>
+      <CtaSection lang={locale} copy={dict.galleries.cta} />
+    </>
   );
 }

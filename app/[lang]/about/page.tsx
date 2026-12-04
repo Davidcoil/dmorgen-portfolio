@@ -4,9 +4,7 @@ import Link from "next/link";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageMeta } from "@/lib/seo/meta";
 import { defaultLocale, locales, type Locale } from "@/lib/i18n/config";
-import { Button } from "@/components/ui/button";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { Voices } from "@/components/home/voices";
+import s from "@/components/site/site.module.css";
 
 type LangParams = { params: Promise<{ lang: string }> };
 
@@ -23,7 +21,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
   return pageMeta(locale, "/about", dict.seo.aboutTitle, dict.seo.aboutDescription, dict.meta.siteName, dict.hero.imageAlt);
 }
 
-/* עמוד “האדם מאחורי המצלמה” — החיבור האישי שמוכר. */
+/* עליי: דוד במילים שלו, ליד התמונה שלו. בלי ציטוטי לקוחות (הם בדף הבית ובצילומים). */
 export default async function AboutPage({ params }: LangParams) {
   const { lang } = await params;
   const locale = resolveLocale(lang);
@@ -32,70 +30,47 @@ export default async function AboutPage({ params }: LangParams) {
 
   return (
     <>
-    <div className="mx-auto max-w-6xl px-6 pt-12 pb-24 md:pt-20 md:pb-32">
-      <SectionHeading level="h1" eyebrow={t.eyebrow} title={t.title} />
-
-      <div className="mt-14 grid items-start gap-12 md:grid-cols-5 md:gap-16">
-        <div className="md:col-span-2">
-          <figure className="overflow-hidden rounded-lg border border-border/50">
+      <div className={s.pageHead}>
+        <div className={`${s.wrap} ${s.about}`}>
+          <div className={s.aboutText}>
+            <h1 className={s.h1}>{t.title}</h1>
+            {t.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+          <figure className={s.photo}>
             <Image
               src="/images/about-david-real.jpg"
               alt={t.imageAlt}
-              width={800}
-              height={1000}
-              sizes="(max-width: 768px) 100vw, 40vw"
-              className="aspect-[4/5] w-full object-cover"
+              width={1000}
+              height={1250}
+              sizes="(min-width: 900px) 420px, 100vw"
               priority
             />
           </figure>
-          <figcaption className="mt-3 text-xs tracking-wide text-muted-foreground">
-            {t.imageAlt}
-          </figcaption>
         </div>
+      </div>
 
-        <div className="md:col-span-3">
-          {t.paragraphs.map((p, i) => (
-            <p
-              key={i}
-              className={
-                i === 0
-                  ? "font-display text-2xl leading-relaxed text-foreground/90 md:text-[1.7rem]"
-                  : "mt-6 text-base leading-relaxed text-muted-foreground md:text-lg"
-              }
-            >
-              {p}
-            </p>
-          ))}
-
-          <div className="mt-12 divide-y divide-border border-y border-border">
+      <section className={s.section} aria-label={t.valuesLabel}>
+        <div className={s.wrap}>
+          <ul className={`${s.steps} ${s.three}`}>
             {t.values.map((v) => (
-              <div key={v.title} className="py-6">
-                <h3 className="font-display text-xl text-foreground">
-                  {v.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-[15px]">
-                  {v.text}
-                </p>
-              </div>
+              <li key={v.title}>
+                <h3>{v.title}</h3>
+                <p>{v.text}</p>
+              </li>
             ))}
-          </div>
-
-          <div className="mt-10 flex flex-col gap-5 sm:flex-row">
-            <Button asChild size="lg">
-              <Link href={`/${locale}/galleries`}>{t.ctaPrimary}</Link>
-            </Button>
-            <Link
-              href={`/${locale}/contact`}
-              className="inline-flex h-14 items-center justify-center border border-foreground/30 px-8 text-base font-semibold text-foreground transition-all duration-300 hover:border-foreground hover:bg-foreground hover:text-background"
-            >
+          </ul>
+          <div className={s.buy}>
+            <Link className={s.btn} href={`/${locale}/galleries`}>
+              {t.ctaPrimary}
+            </Link>
+            <Link className={s.link} href={`/${locale}/contact`}>
               {t.ctaSecondary}
             </Link>
           </div>
         </div>
-      </div>
-
-    </div>
-    <Voices lang={locale} dict={dict} pick={[0, 1, 2, 3]} />
+      </section>
     </>
   );
 }

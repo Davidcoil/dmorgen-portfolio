@@ -16,6 +16,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     { href: `/${lang}/business`, label: dict.nav.business },
     { href: `/${lang}/galleries`, label: dict.nav.galleries },
     { href: `/${lang}/about`, label: dict.nav.about },
+    { href: `/${lang}/contact`, label: dict.nav.contact },
   ];
   const item = (l: { href: string; label: string }) => (
     <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined}>
@@ -32,7 +33,7 @@ export function SiteHeader({ lang, dict }: { lang: Locale; dict: Dictionary }) {
         </Link>
         <div className={s.topEnd}>
           <nav aria-label={dict.nav.label} className={s.navDesk}>
-            {[...links, { href: `/${lang}/contact`, label: dict.nav.contact }].map(item)}
+            {links.map(item)}
           </nav>
           <LanguageSwitcher lang={lang} className={s.lang} />
         </div>
