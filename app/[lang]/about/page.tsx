@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Voices } from "@/components/home/voices";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageMeta } from "@/lib/seo/meta";
 import { defaultLocale, locales, type Locale } from "@/lib/i18n/config";
@@ -18,10 +19,10 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
   const { lang } = await params;
   const locale = resolveLocale(lang);
   const dict = await getDictionary(locale);
-  return pageMeta(locale, "/about", dict.seo.aboutTitle, dict.seo.aboutDescription, dict.meta.siteName, dict.hero.imageAlt);
+  return pageMeta(locale, "/about", dict.seo.aboutTitle, dict.seo.aboutDescription, dict.meta.siteName, dict.about.imageAlt);
 }
 
-/* עליי: דוד במילים שלו, ליד התמונה שלו. בלי ציטוטי לקוחות (הם בדף הבית ובצילומים). */
+/* עליי: דוד במילים שלו (פרק 09), ואחריו כל ההודעות מלקוחות. */
 export default async function AboutPage({ params }: LangParams) {
   const { lang } = await params;
   const locale = resolveLocale(lang);
@@ -30,47 +31,32 @@ export default async function AboutPage({ params }: LangParams) {
 
   return (
     <>
-      <div className={s.pageHead}>
-        <div className={`${s.wrap} ${s.about}`}>
-          <div className={s.aboutText}>
-            <h1 className={s.h1}>{t.title}</h1>
-            {t.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+      <div className={`${s.wrap} ${s.head} ${s.split}`}>
+        <div>
+          <h1 className={s.h1}>{t.title}</h1>
+          {t.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <div className={s.actions}>
+            <a className={s.btn} href={`/${locale}/contact`} data-book="">
+              {t.book}
+            </a>
+            <Link className={s.link} href={`/${locale}/galleries`}>
+              {t.work}
+            </Link>
           </div>
-          <figure className={s.photo}>
-            <Image
-              src="/images/about-david-real.jpg"
-              alt={t.imageAlt}
-              width={1000}
-              height={1250}
-              sizes="(min-width: 900px) 420px, 100vw"
-              priority
-            />
-          </figure>
         </div>
+        <Image
+          src="/images/about-david-portrait.jpg"
+          alt={t.imageAlt}
+          width={1440}
+          height={1800}
+          sizes="(min-width: 900px) 42vw, 100vw"
+          priority
+        />
       </div>
-
-      <section className={s.section} aria-label={t.valuesLabel}>
-        <div className={s.wrap}>
-          <ul className={`${s.steps} ${s.three}`}>
-            {t.values.map((v) => (
-              <li key={v.title}>
-                <h3>{v.title}</h3>
-                <p>{v.text}</p>
-              </li>
-            ))}
-          </ul>
-          <div className={s.buy}>
-            <Link className={s.btn} href={`/${locale}/galleries`}>
-              {t.ctaPrimary}
-            </Link>
-            <Link className={s.link} href={`/${locale}/contact`}>
-              {t.ctaSecondary}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Voices lang={locale} dict={dict} all />
+      <div className={s.body} />
     </>
   );
 }

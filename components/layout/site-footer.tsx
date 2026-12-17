@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Dictionary } from "@/lib/i18n/dictionaries/he";
 import type { Locale } from "@/lib/i18n/config";
-import { siteConfig, telHref } from "@/lib/site";
+import { phoneLabel, siteConfig, telHref } from "@/lib/site";
 import s from "@/components/site/site.module.css";
 
 export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
@@ -14,12 +14,8 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   ];
 
   return (
-    // data-bar-hide: סרגל ההזמנה בטלפון יורד כשהפוטר על המסך, כדי שלא יסתיר אותו
-    <footer className={s.foot} data-bar-hide="">
+    <footer className={s.foot}>
       <div className={`${s.wrap} ${s.footIn}`}>
-        <span>
-          {dict.meta.siteName}. {dict.nav.tagline}.
-        </span>
         <span className={s.footLinks}>
           {links.map((l) => (
             <Link key={l.href} href={l.href}>
@@ -35,7 +31,7 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           )}
           {siteConfig.contactPhone && (
             <a href={telHref(siteConfig.contactPhone)} dir="ltr">
-              {siteConfig.contactPhone}
+              {phoneLabel(lang)}
             </a>
           )}
           {siteConfig.contactEmail && (
@@ -44,8 +40,9 @@ export function SiteFooter({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             </a>
           )}
         </span>
-        <span>
+        <span className={s.rights}>
           © {new Date().getFullYear()} {dict.meta.siteName}. {dict.footer.rights}
+          {dict.footer.place}
         </span>
       </div>
     </footer>

@@ -4,8 +4,7 @@
  * - לכל תמונה alt בעברית ובאנגלית: תיאור פשוט של מה שרואים, בלי סיסמאות שיווק.
  * - כותרות הקטגוריות והטקסטים חיים במילונים (lib/i18n).
  * - כל התמונות הן עבודות אמיתיות של דוד מורגנשטרן.
- * - "events" נשאר כעמוד (קישורים ישנים לא נשברים), אבל לא מופיע ברשימות:
- *   דוד כבר לא מצלם אירועים. gallerySlugs = מה שמוצג ומקושר.
+ * - gallerySlugs = סדר ההצגה בתפריט, בעמוד העבודות, במפת האתר ובנתונים המובנים.
  * ========================================================================== */
 
 export type GalleryCategorySlug = "events" | "family" | "portraits" | "business";
@@ -17,7 +16,7 @@ export interface GalleryImage {
 }
 
 /** הקטגוריות שמוצגות באתר, במפת האתר ובנתונים המובנים. */
-export const gallerySlugs: GalleryCategorySlug[] = ["portraits", "family", "business"];
+export const gallerySlugs: GalleryCategorySlug[] = ["portraits", "family", "events", "business"];
 
 const img = (
   src: string,
@@ -31,8 +30,8 @@ export const galleryImages: Record<GalleryCategorySlug, GalleryImage[]> = {
     img(
       "/images/galleries/events/real-1.jpg",
       "landscape",
-      "חתן בר מצווה קופץ מול חומות העיר העתיקה בירושלים.",
-      "A bar mitzvah boy jumping in front of the Old City walls in Jerusalem."
+      "נער בחליפה ובכובע קופץ גבוה באוויר וצועק משמחה, מאחוריו חומות העיר העתיקה.",
+      "A boy in a suit and hat leaping high and shouting with joy, the Old City walls behind him."
     ),
     img(
       "/images/galleries/events/real-2.jpg",
@@ -43,14 +42,14 @@ export const galleryImages: Record<GalleryCategorySlug, GalleryImage[]> = {
     img(
       "/images/galleries/events/barmitzva-party-5.jpg",
       "landscape",
-      "גברים רוקדים עם ילדים על הכתפיים.",
-      "Men dancing with children on their shoulders."
+      "גברים ונערים רוקדים באירוע עם ילדים על הכתפיים.",
+      "Men and boys dancing at a celebration with children on their shoulders."
     ),
     img(
       "/images/galleries/events/barmitzva-party-1.jpg",
       "portrait",
-      "אבא מרים את בתו באוויר, ושניהם צוחקים.",
-      "A father lifting his daughter into the air, both laughing."
+      "גבר בחליפה מרים ילדה קטנה גבוה באוויר ביד אחת, ושניהם צוחקים.",
+      "A man in a suit lifting a little girl high in the air with one hand, both laughing."
     ),
     img(
       "/images/galleries/events/barmitzva-party-2.jpg",
@@ -88,14 +87,14 @@ export const galleryImages: Record<GalleryCategorySlug, GalleryImage[]> = {
     img(
       "/images/galleries/family/brothers-pyramid-studio.jpg",
       "portrait",
-      "אחים בפירמידה אנושית בסטודיו, צוחקים.",
-      "Brothers in a human pyramid in the studio, laughing."
+      "שבעה גברים ונערים בחליפות, מציצים זה מעל כתפו של זה ומחייכים, בסטודיו.",
+      "Seven men and boys in suits, stacked over one another's shoulders and smiling, in the studio."
     ),
     img(
       "/images/galleries/family/mother-daughters-barmitzva.jpg",
       "landscape",
-      "אמא והבנות צוחקות עם חתן בר המצווה.",
-      "A mother and her daughters laughing with the bar mitzvah boy."
+      "ארבע נשים ונערות בלבן מסתכלות בחיוך על נער בחליפה כחולה שעומד מולן בידיים שלובות.",
+      "Four women and girls in white smiling at a boy in a blue suit who stands facing them with his arms crossed."
     ),
     img(
       "/images/galleries/family/kids-bougainvillea-walk.jpg",
@@ -106,8 +105,8 @@ export const galleryImages: Record<GalleryCategorySlug, GalleryImage[]> = {
     img(
       "/images/galleries/family/family-studio-embrace.jpg",
       "portrait",
-      "משפחה מחובקת ומחייכת בסטודיו.",
-      "A family hugging and smiling in the studio."
+      "גבר, שתי נשים וילדה צוחקת עומדים חבוקים, בסטודיו.",
+      "A man, two women and a laughing girl standing in an embrace, in the studio."
     ),
     img(
       "/images/galleries/family/family-whites-lineup.jpg",
@@ -134,12 +133,19 @@ export const galleryImages: Record<GalleryCategorySlug, GalleryImage[]> = {
       "A large family in front of the Old City walls at sunset."
     ),
   ],
+  // מבוגרים קודם: זה עמוד הצילום האישי
   portraits: [
     img(
-      "/images/galleries/portraits/boy-studio-vest.jpg",
+      "/images/hero-real.jpg",
       "portrait",
-      "נער בווסט ועניבה מחייך, בסטודיו.",
-      "A teenage boy in a vest and tie smiling, in the studio."
+      "אישה מניחה את הסנטר על כפות הידיים ומביטה הצידה, על רקע כחול.",
+      "A woman resting her chin on her hands and looking to the side, against a blue background."
+    ),
+    img(
+      "/images/galleries/business/headshot-turtleneck-dark.jpg",
+      "portrait",
+      "גבר במשקפיים עגולים ובגולף לבן יוצא מתוך רקע שחור, באור צד.",
+      "A man in round glasses and a white turtleneck emerging from a black background, in side light."
     ),
     img(
       "/images/galleries/portraits/boy-studio-bw.jpg",
@@ -174,12 +180,6 @@ export const galleryImages: Record<GalleryCategorySlug, GalleryImage[]> = {
   ],
   business: [
     img(
-      "/images/galleries/business/headshot-turtleneck-dark.jpg",
-      "portrait",
-      "גבר בגולף לבן על רקע כהה, באור צד.",
-      "A man in a white turtleneck against a dark background, in side light."
-    ),
-    img(
       "/images/galleries/business/headshot-suit-maroon-tie.jpg",
       "portrait",
       "גבר בחליפה ועניבה בורדו.",
@@ -188,8 +188,8 @@ export const galleryImages: Record<GalleryCategorySlug, GalleryImage[]> = {
     img(
       "/images/galleries/business/headshot-doctor-woman.jpg",
       "portrait",
-      "רופאה בחלוק לבן על רקע בהיר.",
-      "A doctor in a white coat against a light background."
+      "אישה עם פוני וחלוק לבן, סטטוסקופ על הצוואר, מביטה ישר למצלמה.",
+      "A woman with a fringe in a white coat, a stethoscope around her neck, looking straight at the camera."
     ),
     img(
       "/images/galleries/business/headshot-blue-shirt.jpg",
@@ -200,8 +200,8 @@ export const galleryImages: Record<GalleryCategorySlug, GalleryImage[]> = {
     img(
       "/images/galleries/business/headshot-dentist-woman.jpg",
       "portrait",
-      "אישה מחייכת בפורטרט מקצועי.",
-      "A woman smiling in a professional portrait."
+      "אישה במדי מרפאה כחולים מחייכת ליד כיסא טיפולים.",
+      "A woman in blue scrubs smiling beside a treatment chair in her clinic."
     ),
     img(
       "/images/galleries/business/headshot-laptop-tech.jpg",
@@ -211,6 +211,13 @@ export const galleryImages: Record<GalleryCategorySlug, GalleryImage[]> = {
     ),
   ],
 };
+
+/** תמונה לפי הנתיב שלה, כדי שלכל תמונה יהיה alt אחד בכל האתר. */
+export function altOf(src: string, lang: "he" | "en"): string {
+  const found = Object.values(galleryImages).flat().find((i) => i.src === src);
+  if (!found) throw new Error(`No gallery entry for ${src}`);
+  return found.alt[lang];
+}
 
 export function getCategoryImages(slug: GalleryCategorySlug): GalleryImage[] {
   return galleryImages[slug] ?? [];

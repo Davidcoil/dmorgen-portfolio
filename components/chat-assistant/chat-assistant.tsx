@@ -152,9 +152,9 @@ export function ChatAssistant({
         aria-expanded={open}
         whileTap={{ scale: 0.9 }}
         className={cn(
-          "fixed bottom-6 right-6 z-[70] flex h-14 w-14 items-center justify-center rounded-full",
-          "bg-primary text-primary-foreground",
-          "shadow-md transition-colors hover:bg-champagne-600"
+          "fixed bottom-6 end-6 z-[70] flex h-14 w-14 items-center justify-center rounded-full",
+          "bg-foreground text-background",
+          "shadow-md transition-colors hover:bg-primary"
         )}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -183,8 +183,8 @@ export function ChatAssistant({
             className={cn(
               "fixed z-[70] flex flex-col overflow-hidden rounded-xl border border-border",
               "bg-card shadow-xl backdrop-blur-xl",
-              "bottom-24 right-4 left-4 h-[min(600px,68dvh)]",
-              "sm:right-6 sm:left-auto sm:w-[384px]"
+              "bottom-24 start-4 end-4 h-[min(600px,68dvh)]",
+              "sm:start-auto sm:end-6 sm:w-[384px]"
             )}
           >
             {/* כותרת */}

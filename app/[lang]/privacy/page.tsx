@@ -133,7 +133,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
   const locale = resolveLocale((await params).lang);
   const dict = await getDictionary(locale);
   const c = content[locale];
-  return pageMeta(locale, "/privacy", `${c.title} | ${dict.meta.siteName}`, c.description, dict.meta.siteName, dict.hero.imageAlt);
+  return pageMeta(locale, "/privacy", `${c.title} | ${dict.meta.siteName}`, c.description, dict.meta.siteName, dict.about.imageAlt);
 }
 
 export default async function PrivacyPage({ params }: LangParams) {

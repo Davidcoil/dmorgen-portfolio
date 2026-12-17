@@ -1,13 +1,14 @@
 /* ============================================================================
  * בסיס הידע של עוזר הצ'אט: תשובות דו-לשוניות לפי כוונה (intent).
  *
- * מבנה ההצעות (4.12.2026): פורטרט אישי ₪2,400, פורטרט ומילים ₪3,900, זוג או משפחה ₪4,000.
- * עובדות רק מתוך המילון (offers, faq). בלי אירועים, בלי חתונות, בלי פרטים משפחתיים.
+ * קול V2 (15.11.2026): משפטים מלאים, מה שדוד עושה בצילום, בלי פאנצ'ים.
+ * עובדות רק מתוך הקופי המאושר: אין זמני מסירה קבועים, אין מחירים,
+ * אין הבטחה לבחירת תמונות, אין פרטים משפחתיים, אין חתונות.
  * כל מסלול נגמר בדרך ודאית להגיע לדוד: טופס, וואטסאפ, טלפון, או מספר שהושאר כאן.
  * ========================================================================== */
 
 import type { Locale } from "@/lib/i18n/config";
-import { siteConfig, telHref, whatsappLink } from "@/lib/site";
+import { phoneLabel, siteConfig, telHref, whatsappLink } from "@/lib/site";
 
 export type IntentId =
   | "greeting"
@@ -49,7 +50,7 @@ const wa = (message: string, primary = true): ChatAction => ({
 const call = (): ChatAction => ({
   label: {
     he: `להתקשר: ${siteConfig.contactPhone}`,
-    en: `Call: ${siteConfig.contactPhone}`,
+    en: `Call: ${phoneLabel("en")}`,
   },
   href: siteConfig.contactPhone ? telHref(siteConfig.contactPhone) : "#",
 });
@@ -72,8 +73,8 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["hello", "hi", "hey", "good morning", "good evening", "morning"],
       },
       answer: L(
-        "היי. אפשר לשאול על צילום אישי, זוג או משפחה, על העסקים, על המחירים ועל איך מזמינים.",
-        "Hi. Ask me about personal sessions, couples and families, business work, prices or how to book."
+        "היי. אפשר לשאול על אירועים, משפחה, פורטרטים או צילום לעסק, על מחיר ועל איך מתקדמים. מה אתם מתכננים?",
+        "Hi. Ask me about events, families, portraits or business photography, about pricing, or how it works. What are you planning?"
       ),
     },
     {
@@ -83,11 +84,11 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["event", "bar mitzvah", "bat mitzvah", "brit", "birthday", "celebration", "party"],
       },
       answer: L(
-        "דוד כבר לא מצלם אירועים. מה שאפשר להזמין: צילום אישי למי שלא אוהב להצטלם, זוג או משפחה, ועבודה לעסקים.",
-        "David no longer photographs events. What you can book: a personal session for people who don't like being photographed, a couple or family session, and work for businesses."
+        "בר ובת מצווה, בריתות, ימי הולדת ואירועי חברה. באירוע כולם זזים ומתרגשים, ואי אפשר להיות בכל מקום באותו רגע. לכן דוד מברר מראש מי חשוב לכם ומה תרצו למצוא בתמונות אחר כך.",
+        "Bar and Bat Mitzvahs, brit ceremonies, birthdays and company events. At an event everyone is moving and celebrating, and nobody can be everywhere at once. So David finds out in advance who matters to you and what you'd like to see in the photos afterwards."
       ),
       actions: [
-        { label: L("מה אפשר להזמין", "What you can book"), href: inLang("/sessions"), primary: true },
+        { label: L("לתמונות מאירועים", "See event photos"), href: inLang("/galleries/events"), primary: true },
         contactPage,
       ],
     },
@@ -98,11 +99,11 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["family", "kids", "children", "outdoor", "nature", "family shoot", "grandchildren"],
       },
       answer: L(
-        "זוג או משפחה: ₪4,000, עד שעתיים, עד 8 אנשים, גלריה ערוכה תוך 10 ימים. דוד פותח רק 2 מועדים כאלה בחודש.",
-        "Couple or family: ₪4,000, up to 2 hours, up to 8 people, edited gallery within 10 days. David opens only 2 of these dates a month."
+        "קודם דוד דואג לתמונה המשפחתית החשובה, שבה כולם יחד. אחר כך אפשר להניע אנשים, לשחק עם העמדות ולתת לדברים להשתחרר. משפחה לא חייבת לעמוד כמו בול עץ בשביל לצאת טוב.",
+        "First David makes sure you get the important family photo with everyone together. Then there's room to move around, try different arrangements and let everyone loosen up. Nobody has to stand like a statue to look good."
       ),
       actions: [
-        { label: L("להזמנה", "Book"), href: inLang("/contact?offer=family"), primary: true },
+        { label: L("לתמונות משפחה", "See family photos"), href: inLang("/galleries/family"), primary: true },
         contactPage,
       ],
     },
@@ -113,11 +114,11 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["portrait", "personal branding", "profile photo", "headshot", "photogenic"],
       },
       answer: L(
-        "פורטרט אישי: למי שלא אוהב להצטלם. בערך 90 דקות בבוקר של יום חול, בפינה שקטה ומוצלת בירושלים. דוד מכוון כל הזמן, ובסוף בוחרים יחד 12 תמונות, ערוכות תוך שבוע. ₪2,400 כולל מע״מ.",
-        "Personal portrait: for people who don't like being photographed. About 90 minutes on a weekday morning, at a quiet shaded spot in Jerusalem. David guides you the whole time, and at the end you choose 12 photos together, edited within a week. ₪2,400 incl. VAT."
+        "לא צריך לדעת להצטלם. דוד מכוון לאורך הצילום, רואה מה עובד ומשנה תוך כדי.",
+        "You don't need to know how to pose. David gives direction throughout the shoot, sees what works and adjusts as you go."
       ),
       actions: [
-        { label: L("להזמנה", "Book"), href: inLang("/contact?offer=photogenic"), primary: true },
+        { label: L("לפורטרטים", "See portraits"), href: inLang("/galleries/portraits"), primary: true },
         contactPage,
       ],
     },
@@ -128,12 +129,12 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["business", "branding", "corporate", "team", "conference", "headshots", "linkedin", "company", "marketing"],
       },
       answer: L(
-        "לעצמאים: פורטרט ומילים, התמונות וגם טקסט ״אודות״ ושורה לפרופילים, ₪3,900. לעסקים: מודעות, מיילים ודפי נחיתה, מסרים לצוותי מכירה ומערכות AI. מתחילים בשיחה.",
-        "For freelancers: Portrait and words, the photos plus an About text and a profile line, ₪3,900. For businesses: ads, emails and landing pages, sales messaging and AI systems. It starts with a conversation."
+        "פורטרטים לצוות, אירועי חברה ותמונות לשיווק. דוד מתחיל במה שהתמונות צריכות לשמש: מי יראה אותן ואיפה הן יופיעו. משם מתכננים את הצילום.",
+        "Team portraits, company events and marketing images. David starts with how the images will be used: who will see them and where they'll appear. The shoot is planned from there."
       ),
       actions: [
-        { label: L("לעסקים", "For businesses"), href: inLang("/business"), primary: true },
-        wa(hi("היי דוד, יש לי עסק ואני רוצה לדבר.", "Hi David, I have a business and I'd like to talk."), false),
+        { label: L("לצילום לעסקים", "See business photography"), href: inLang("/galleries/business"), primary: true },
+        wa(hi("היי דוד, אני רוצה לדבר על צילום לעסק.", "Hi David, I'd like to talk about business photography."), false),
       ],
     },
     {
@@ -143,12 +144,12 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["price", "cost", "how much", "pricing", "package", "rate", "rates", "quote"],
       },
       answer: L(
-        "פורטרט אישי: ₪2,400. פורטרט ומילים (עם טקסטים לעצמאים): ₪3,900. זוג או משפחה: ₪4,000. המחירים כוללים מע״מ. עבודה לעסקים: מתחילים בשיחה.",
-        "Personal portrait: ₪2,400. Portrait and words (with words for freelancers): ₪3,900. Couple or family: ₪4,000. Prices include VAT. Business work: it starts with a conversation."
+        "המחיר תלוי בסוג הצילום, בהיקף, במיקום ובמה שתרצו לקבל בסוף. אחרי שדוד מבין מה צריך, הוא שולח הצעה כתובה שמפרטת מה כלול. הכי מהיר: לספר לו בקצרה מה מתכננים, איפה ומתי.",
+        "It depends on the type of shoot, the scope, the location and what you'd like to receive. Once David understands what you need, he sends a written proposal that spells out what's included. Fastest way: tell him briefly what you're planning, where and when."
       ),
       actions: [
-        { label: L("מה כלול בכל צילום", "What each session includes"), href: inLang("/sessions"), primary: true },
-        contactPage,
+        { ...contactPage, primary: true },
+        wa(hi("היי דוד, אשמח להצעת מחיר. מה שאנחנו מתכננים:", "Hi David, I'd like a quote. Here's what we're planning:"), false),
       ],
     },
     {
@@ -158,8 +159,8 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["book", "date", "schedule", "reserve", "available", "availability", "how does it work", "next step"],
       },
       answer: L(
-        "בוחרים צילום בטופס וכותבים 2-3 מועדים, לפחות שלושה שבועות מהיום. דוד חוזר לאישור המועד, ואז משלמים בקישור תשלום. עד האישור לא משלמים כלום.",
-        "Pick a session in the form and give 2 or 3 dates, at least three weeks out. David confirms the date, then you pay through a payment link. Nothing to pay until he confirms."
+        "מספרים לדוד מה מתכננים, איפה ומתי. הוא שולח הצעה כתובה עם היקף, מחיר ומועד מסירה, ורק אז סוגרים. אפשר דרך הטופס באתר, בוואטסאפ, או לכתוב כאן מספר טלפון ואעביר אותו לדוד.",
+        "Tell David what you're planning, where and when. He sends a written proposal with the scope, price and delivery date, and only then do you book. Use the form on the site, WhatsApp, or type a phone number here and I'll pass it on."
       ),
       actions: [
         { ...contactPage, primary: true },
@@ -173,8 +174,8 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["delivery", "how long", "turnaround", "ready", "editing", "when will"],
       },
       answer: L(
-        "פורטרט אישי: 12 התמונות שבחרתם, ערוכות, תוך שבוע. פורטרט ומילים: הכול תוך 10 ימים. זוג או משפחה: גלריה ערוכה תוך 10 ימים.",
-        "Personal session: the 12 photos you chose, edited, within a week. Portrait and words: everything within 10 days. Couple or family: an edited gallery within 10 days."
+        "את מועד המסירה מסכמים לפני ההזמנה, והוא כתוב בהצעה. התמונות נמסרות אחרי מיון ועריכה, כקבצים דיגיטליים.",
+        "The delivery date is agreed before booking and written in the proposal. The photos are delivered as digital files after selection and editing."
       ),
     },
     {
@@ -199,8 +200,8 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["who is", "about david", "the photographer", "behind the camera", "experience"],
       },
       answer: L(
-        "דוד מורגנשטרן מצלם אנשים שלא אוהבים להצטלם, וכותב לעסקים שרוצים שיבחרו בהם. עוד לפני הצילום הוא עסק במודעות ופרסום. כל צילום הוא מצלם בעצמו.",
-        "David Morgenstern photographs people who don't like being photographed, and writes for businesses that want to be chosen. Before photography, he worked in advertising. He photographs every session himself."
+        "דוד מורגנשטרן מצלם אנשים כבר שנים: אירועים, משפחות, פורטרטים ועסקים. הוא מגיע מוכן, משנה לפי מה שקורה ביום עצמו, ודואג קודם לתמונות החשובות. כשמזמינים צילום עם דוד, דוד הוא הצלם.",
+        "David Morgenstern has been photographing people for years: events, families, portraits and businesses. He comes prepared, adapts to what happens on the day, and gets the important photos first. When you book a shoot with David, David is your photographer."
       ),
       actions: [{ label: L("עוד על דוד", "More about David"), href: inLang("/about"), primary: true }],
     },
@@ -227,8 +228,8 @@ export function getIntents(lang: Locale): Intent[] {
         en: ["wedding", "bride", "groom", "weddings"],
       },
       answer: L(
-        "דוד לא מצלם חתונות ואירועים. מה שאפשר להזמין: צילום אישי, זוג או משפחה, ועבודה לעסקים.",
-        "David doesn't photograph weddings or events. What you can book: a personal session, a couple or family session, and work for businesses."
+        "זה לא סוג האירוע שדוד מצלם. מה שכן: בר ובת מצווה, בריתות, ימי הולדת, צילומי משפחה, פורטרטים ועסקים. אשמח לעזור בכל אחד מאלה.",
+        "That's not the kind of event David photographs. What he does: Bar and Bat Mitzvahs, brit ceremonies, birthdays, family photos, portraits and business photography. Happy to help with any of those."
       ),
     },
     {

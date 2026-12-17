@@ -1,40 +1,39 @@
 @import "tailwindcss";
 
 /* ============================================================================
- * Design tokens: נייר, דיו, ודיו כחול אחד. Frank Ruhl Libre לכותרות, Assistant לגוף.
- * העיצוב העריכתי של הבית חי ב-components/site/site.module.css; כאן רק הטוקנים,
- * כדי שגם העמודים הישנים (עבודות, עליי, פרטיות) יירשו את אותו מראה.
- * הסקאלה champagne-* נשארה בשם בלבד: היא ממופה לכחול-אפור, כדי שהעמודים הישנים
- * יעברו למראה החדש בלי שכתוב.
+ * Design tokens, V3: לבן לתמונות, נייר חם לפסי טקסט, דיו, וכחול קובלט אחד לאנרגיה.
+ * Assistant לכל האתר; כותרות במשקל 800. העיצוב חי ב-components/site וב-components/home.
+ * הסקאלה champagne-* נשארה בשם בלבד (הצ׳אט ועמודים ישנים משתמשים בה).
  * ========================================================================== */
 @theme {
   --font-sans: var(--font-assistant), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-frank), "David Libre", Georgia, serif;
+  --font-display: var(--font-sans);
 
-  --color-background: #f5f5f3; /* נייר */
-  --color-foreground: #151515; /* דיו */
+  --color-background: #ffffff;
+  --color-paper: #f5f2eb;
+  --color-foreground: #171714; /* דיו */
 
   --color-card: #ffffff;
-  --color-card-foreground: #151515;
+  --color-card-foreground: #171714;
   --color-popover: #ffffff;
-  --color-popover-foreground: #151515;
+  --color-popover-foreground: #171714;
 
-  --color-primary: #1e3a66; /* דיו כחול */
+  --color-primary: #2442cf; /* קובלט */
   --color-primary-foreground: #ffffff;
 
   --color-champagne-100: #e8ecf3;
   --color-champagne-200: #d2d9e6;
   --color-champagne-300: #a9b6cc;
   --color-champagne-400: #6f84a8;
-  --color-champagne-500: #3f5883;
-  --color-champagne-600: #1e3a66;
-  --color-champagne-700: #15294a;
+  --color-champagne-500: #4a63d8;
+  --color-champagne-600: #2442cf;
+  --color-champagne-700: #1a329f;
 
-  --color-secondary: #ebebe8;
-  --color-secondary-foreground: #151515;
-  --color-muted: #ebebe8;
+  --color-secondary: #f5f2eb;
+  --color-secondary-foreground: #171714;
+  --color-muted: #f5f2eb;
   --color-muted-foreground: #5c5c58; /* 6:1 על הנייר */
-  --color-accent: #1e3a66;
+  --color-accent: #2442cf;
   --color-accent-foreground: #ffffff;
 
   --color-espresso: #121212;
@@ -45,7 +44,7 @@
 
   --color-border: #d6d6d1;
   --color-input: #a9a9a3;
-  --color-ring: #1e3a66;
+  --color-ring: #2442cf;
 
   --color-destructive: #9b1c1c;
   --color-destructive-foreground: #ffffff;
@@ -62,6 +61,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 84px; /* גובה ההדר הדביק */
     -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -80,7 +80,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 800;
+    letter-spacing: -0.015em;
   }
 
   a:focus-visible,
@@ -94,14 +95,14 @@
   }
 
   ::selection {
-    background: #1e3a66;
+    background: #2442cf;
     color: #ffffff;
   }
 }
 
-/* בטלפון, כשסרגל ההזמנה מוצג, צף הצ׳אט מתחבא כדי שלא יעלו זה על זה (components/booking/sticky-bar.tsx) */
+/* בטלפון אין צף: הוא מכסה תמונות וטקסט. הצ׳אט נפתח מהתפריט (site-header) */
 @media (max-width: 899px) {
-  html[data-bar="on"] [data-chat-fab]:not([aria-expanded="true"]) {
+  [data-chat-fab]:not([aria-expanded="true"]) {
     display: none;
   }
 }

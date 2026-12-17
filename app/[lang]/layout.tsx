@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Frank_Ruhl_Libre, Assistant } from "next/font/google";
+import { Assistant } from "next/font/google";
 import "../globals.css";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import {
@@ -13,21 +13,15 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { ChatAssistant } from "@/components/chat-assistant/chat-assistant";
 import { JsonLdScript } from "@/lib/seo/json-ld-script";
 import { siteGraphJsonLd } from "@/lib/seo/jsonld";
+import { altOf } from "@/lib/content/galleries";
+import { BookingDialog } from "@/components/booking/booking-dialog";
 import { Analytics } from "@vercel/analytics/next";
-
-/* Frank Ruhl Libre לכותרות (סריף עברי עריכתי), Assistant לגוף. שתיהן עם עברית ולטינית. */
-const fontFrank = Frank_Ruhl_Libre({
-  subsets: ["hebrew", "latin"],
-  variable: "--font-frank",
-  display: "swap",
-  weight: ["300", "400", "500"],
-});
 
 const fontAssistant = Assistant({
   subsets: ["hebrew", "latin"],
   variable: "--font-assistant",
   display: "swap",
-  weight: ["400", "600"],
+  weight: ["400", "600", "800"],
 });
 
 export function generateStaticParams() {
@@ -71,7 +65,7 @@ export async function generateMetadata({
           url: "/images/og-cover.jpg",
           width: 1200,
           height: 630,
-          alt: dict.hero.imageAlt,
+          alt: altOf("/images/hero-real.jpg", locale),
         },
       ],
     },
@@ -97,7 +91,7 @@ export default async function LangLayout({
     <html
       lang={locale}
       dir={isRtlLocale(locale) ? "rtl" : "ltr"}
-      className={`${fontAssistant.variable} ${fontFrank.variable}`}
+      className={fontAssistant.variable}
     >
       <body className="min-h-screen bg-background text-foreground">
         <a
@@ -112,6 +106,7 @@ export default async function LangLayout({
         <SiteHeader lang={locale} dict={dict} />
         <main id="main">{children}</main>
         <SiteFooter lang={locale} dict={dict} />
+        <BookingDialog lang={locale} dict={dict} />
         <ChatAssistant lang={locale} chat={dict.chat} />
         {/* מדידת ביקורים בלי עוגיות (Vercel Web Analytics). מקור ההגעה, כולל chatgpt.com, מופיע בלוח. */}
         <Analytics />

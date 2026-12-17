@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { pageMeta } from "@/lib/seo/meta";
 import { defaultLocale, locales, type Locale } from "@/lib/i18n/config";
-import {
-  galleryImages,
-  getCategoryImages,
-  type GalleryCategorySlug,
-} from "@/lib/content/galleries";
+import { gallerySlugs, getCategoryImages, type GalleryCategorySlug } from "@/lib/content/galleries";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
-import { CtaSection } from "@/components/home/cta-section";
+import { Closing } from "@/components/home/closing";
 import { breadcrumbJsonLd, imageGalleryJsonLd } from "@/lib/seo/jsonld";
 import { JsonLdScript } from "@/lib/seo/json-ld-script";
 import { truncateDescription } from "@/lib/seo/text";
@@ -24,15 +21,12 @@ function resolveLocale(lang: string): Locale {
     : defaultLocale;
 }
 
-// כל קטגוריה שיש לה תמונות, גם כזו שלא מוצגת ברשימות (events), כדי שקישורים ישנים לא יישברו
-const allSlugs = Object.keys(galleryImages) as GalleryCategorySlug[];
-
 function resolveCategory(category: string): GalleryCategorySlug | null {
-  return (allSlugs as string[]).includes(category) ? (category as GalleryCategorySlug) : null;
+  return (gallerySlugs as string[]).includes(category) ? (category as GalleryCategorySlug) : null;
 }
 
 export function generateStaticParams() {
-  return locales.flatMap((lang) => allSlugs.map((category) => ({ lang, category })));
+  return locales.flatMap((lang) => gallerySlugs.map((category) => ({ lang, category })));
 }
 
 export async function generateMetadata({ params }: PageParams): Promise<Metadata> {
@@ -46,13 +40,13 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
     locale,
     `/galleries/${slug}`,
     meta.metaTitle,
-    truncateDescription(meta.intro),
+    truncateDescription(meta.description),
     dict.meta.siteName,
-    getCategoryImages(slug)[0]?.alt[locale] ?? dict.hero.imageAlt
+    getCategoryImages(slug)[0].alt[locale]
   );
 }
 
-/* עמוד גלריה לקטגוריה: כותרת SEO + גריד מייסונרי + לייטבוקס. */
+/* עמוד צילום: כותרת וקופי ליד צילום פותח, קיר עבודות, ואז הפרטים עם כפתור לחלון הבקשה. */
 export default async function CategoryPage({ params }: PageParams) {
   const { lang, category } = await params;
   const locale = resolveLocale(lang);
@@ -62,11 +56,18 @@ export default async function CategoryPage({ params }: PageParams) {
   const dict = await getDictionary(locale);
   const meta = dict.galleries.categories[slug];
   const images = getCategoryImages(slug);
+  const cover = images[0];
+  const tall = cover.orientation === "portrait";
+  const cta = (book: string, label: string) => (
+    <a className={s.btn} href={`/${locale}/contact?offer=${book}`} data-book={book}>
+      {label}
+    </a>
+  );
 
   const jsonLd = imageGalleryJsonLd({
     lang: locale,
     name: `${meta.title} · ${dict.meta.siteName}`,
-    description: meta.intro,
+    description: meta.description,
     pagePath: `/${locale}/galleries/${slug}`,
     images,
   });
@@ -81,25 +82,51 @@ export default async function CategoryPage({ params }: PageParams) {
           [meta.title, `/${locale}/galleries/${slug}`],
         ])}
       />
-      <div className={s.pageHead}>
-        <div className={s.wrap}>
-          <Link href={`/${locale}/galleries`} className={s.link}>
+      <div className={`${s.wrap} ${s.head} ${s.split} ${tall ? "" : s.splitWide}`}>
+        <div>
+          <Link href={`/${locale}/galleries`} className={s.item}>
             {dict.galleries.backToGalleries}
           </Link>
-          <h1 className={s.h1} style={{ marginTop: 24 }}>
-            {meta.title}
-          </h1>
-          <p>{meta.intro}</p>
+          <h1 className={s.h1}>{meta.headline}</h1>
+          {meta.lead && <p className={s.bigLead}>{meta.lead}</p>}
+          {meta.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <div className={s.actions}>{cta(meta.book, meta.cta)}</div>
         </div>
+        <Image
+          src={cover.src}
+          alt={cover.alt[locale]}
+          width={tall ? 800 : 1200}
+          height={tall ? 1200 : 800}
+          sizes="(min-width: 900px) 56vw, 100vw"
+          priority
+        />
       </div>
 
-      <section className={s.section} aria-label={meta.title}>
-        <div className={s.wrap}>
-          <GalleryGrid images={images} lang={locale} dict={dict} />
-        </div>
+      <section className={`${s.wrap} ${s.body}`} aria-label={meta.title}>
+        <GalleryGrid images={images.slice(1)} lang={locale} dict={dict} />
       </section>
 
-      <CtaSection lang={locale} copy={dict.galleries.cta} />
+      {meta.sections.length > 0 ? (
+        <div className={s.more}>
+          <div className={`${s.wrap} ${s.moreIn}`}>
+            {meta.sections.map((x) => (
+              <section key={x.id} id={x.id} aria-labelledby={`${x.id}-h`}>
+                <h2 className={s.h2} id={`${x.id}-h`}>
+                  {x.title}
+                </h2>
+                {x.paragraphs.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+                {x.cta && cta(x.book, x.cta)}
+              </section>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <Closing lang={locale} dict={dict} />
+      )}
     </>
   );
 }

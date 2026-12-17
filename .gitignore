@@ -29,3 +29,4 @@ Thumbs.db
 # working materials — not deployed
 source-photos/
 qa/
+.gstack/

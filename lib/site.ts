@@ -21,6 +21,11 @@ export function whatsappLink(message: string): string | null {
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
+/** הטלפון כמו שמציגים אותו: באנגלית עם קידומת בינלאומית. */
+export function phoneLabel(lang: string): string {
+  return lang === "en" ? siteConfig.contactPhone.replace(/^0/, "+972 ") : siteConfig.contactPhone;
+}
+
 /** קישור חיוג בינלאומי (tel:+972...), כדי שיעבוד גם ללקוחות מחו"ל. */
 export function telHref(phone: string): string {
   const intl = normalizePhone(phone);

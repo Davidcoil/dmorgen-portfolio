@@ -93,13 +93,13 @@ export function siteGraphJsonLd({ lang, dict }: { lang: Locale; dict: Dictionary
         alternateName: he ? "David Morgenstern" : "דוד מורגנשטרן",
         url: `${base}/${lang}/about`,
         image: `${base}/images/about-david-portrait.jpg`,
-        jobTitle: he ? "צלם, כותב ובונה כלי AI" : "Photographer, copywriter and AI systems builder",
+        jobTitle: he ? "צלם" : "Photographer",
         description: cleanSeoText(dict.about.paragraphs[0]),
         worksFor: { "@id": id.business },
         homeLocation: { "@type": "City", name: he ? "ירושלים" : "Jerusalem" },
         knowsAbout: he
-          ? ["צילום אישי", "צילום פורטרטים", "צילום זוגות ומשפחות", "קופירייטינג", "שיווק ופרסום", "מערכות AI"]
-          : ["Personal portrait sessions", "Portrait photography", "Couple and family photography", "Copywriting", "Marketing and advertising", "AI systems"],
+          ? ["צילום אישי", "צילום פורטרטים", "צילום משפחות", "צילום אירועים", "צילומי תדמית", "צילום לעסקים"]
+          : ["Personal portraits", "Portrait photography", "Family photography", "Event photography", "Personal branding photography", "Business photography"],
       },
     ],
   };
