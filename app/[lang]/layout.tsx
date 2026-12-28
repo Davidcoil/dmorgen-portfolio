@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Assistant } from "next/font/google";
+import { Assistant, Gveret_Levin } from "next/font/google";
 import "../globals.css";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import {
@@ -22,6 +22,14 @@ const fontAssistant = Assistant({
   variable: "--font-assistant",
   display: "swap",
   weight: ["400", "600", "800"],
+});
+
+/* כתב היד של הפתקים. זמני: להחליף בסריקה של כתב היד של דוד. */
+const fontHand = Gveret_Levin({
+  subsets: ["hebrew", "latin"],
+  variable: "--font-hand",
+  display: "swap",
+  weight: "400",
 });
 
 export function generateStaticParams() {
@@ -91,7 +99,7 @@ export default async function LangLayout({
     <html
       lang={locale}
       dir={isRtlLocale(locale) ? "rtl" : "ltr"}
-      className={fontAssistant.variable}
+      className={`${fontAssistant.variable} ${fontHand.variable}`}
     >
       <body className="min-h-screen bg-background text-foreground">
         <a

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================================
- * Design tokens, V3: לבן לתמונות, נייר חם לפסי טקסט, דיו, וכחול קובלט אחד לאנרגיה.
+ * Design tokens, V3: לבן לתמונות, נייר חם לפסי טקסט, דיו, ומרקר צהוב אחד לאנרגיה.
  * Assistant לכל האתר; כותרות במשקל 800. העיצוב חי ב-components/site וב-components/home.
  * הסקאלה champagne-* נשארה בשם בלבד (הצ׳אט ועמודים ישנים משתמשים בה).
  * ========================================================================== */
@@ -18,22 +18,23 @@
   --color-popover: #ffffff;
   --color-popover-foreground: #171714;
 
-  --color-primary: #2442cf; /* קובלט */
+  --color-primary: #171714; /* דיו. הצבע היחיד באתר הוא המרקר */
+  --color-marker: #ffdc74;
   --color-primary-foreground: #ffffff;
 
   --color-champagne-100: #e8ecf3;
   --color-champagne-200: #d2d9e6;
   --color-champagne-300: #a9b6cc;
   --color-champagne-400: #6f84a8;
-  --color-champagne-500: #4a63d8;
-  --color-champagne-600: #2442cf;
-  --color-champagne-700: #1a329f;
+  --color-champagne-500: #6b6b66;
+  --color-champagne-600: #3a3a36;
+  --color-champagne-700: #3a3a36;
 
   --color-secondary: #f5f2eb;
   --color-secondary-foreground: #171714;
   --color-muted: #f5f2eb;
   --color-muted-foreground: #5c5c58; /* 6:1 על הנייר */
-  --color-accent: #2442cf;
+  --color-accent: #171714;
   --color-accent-foreground: #ffffff;
 
   --color-espresso: #121212;

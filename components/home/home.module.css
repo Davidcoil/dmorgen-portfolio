@@ -1,6 +1,6 @@
 /* ============================================================================
  * דף הבית, V3. התמונות גדולות וביחס המקורי שלהן, טקסט אף פעם לא על פנים,
- * וכחול אחד שמופיע כבלוק פעם אחת בלבד: "יש לי רעיון. בואו רגע לפה."
+ * ומרקר אחד שמופיע כבלוק פעם אחת בלבד: "יש לי רעיון. בואו רגע לפה."
  * ========================================================================== */
 
 .btn {
@@ -24,29 +24,85 @@
 }
 
 /* ---------- hero ---------- */
-.heroPhotos {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  /* בטלפון הצילום הגדול נצמד לקצה המסך */
-  margin-inline-start: calc(-1 * clamp(20px, 4vw, 64px));
+.heroPhoto {
+  position: relative;
+  /* בטלפון התמונה מקצה לקצה */
+  margin-inline: calc(-1 * clamp(20px, 4vw, 64px));
 }
-.heroPhotos img {
+.heroPhoto img {
   display: block;
-  object-fit: cover;
-  min-width: 0;
+  width: 100%;
+  height: auto;
 }
-.heroPhotos img:first-child {
-  width: 62%;
-  height: min(46svh, 96vw);
-  object-position: 50% 12%;
+.heroText mark {
+  background: linear-gradient(var(--color-marker), var(--color-marker)) 0 62% / 100% 78% no-repeat;
+  color: inherit;
+  padding-inline: 0.07em;
 }
-.heroPhotos img:last-child {
-  flex: 1;
-  width: 0;
-  height: min(30svh, 62vw);
-  object-position: 50% 20%;
+.me {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+  text-decoration: none;
 }
+.face {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+}
+.face img {
+  /* הפנים, לא החולצה */
+  position: absolute;
+  left: -54%;
+  top: -14%;
+  width: 190%;
+  max-width: none;
+  height: auto;
+}
+.hand,
+.slip {
+  font-family: var(--font-hand), cursive;
+}
+.hand {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.me:hover .hand {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* ---------- פתקים ---------- */
+.slip {
+  position: absolute;
+  z-index: 1;
+  background: var(--color-marker);
+  color: var(--color-foreground);
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.7rem);
+  line-height: 1.1;
+  padding: 0.15em 0.4em 0.22em;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+.slipMove {
+  /* ממורכז בין הראשים, בכל אורך טקסט */
+  left: 49%;
+  top: 7%;
+  transform: translateX(-50%) rotate(-3deg);
+}
+.slipStand {
+  left: 1.5%;
+  top: 1.5%;
+}
+.slipLook {
+  right: 3%;
+  top: 6%;
+}
+
 .heroText h1 {
   font-size: clamp(2.5rem, 11.6vw, 3.6rem);
   line-height: 0.98;
@@ -64,8 +120,8 @@
 /* ---------- the idea ---------- */
 .idea {
   display: flow-root; /* שהתמונה תבלוט מתחת לבלוק */
-  background: var(--color-primary);
-  color: #fff;
+  background: var(--color-marker);
+  color: var(--color-foreground);
   margin-top: 64px;
   padding: 52px 20px 0;
 }
@@ -78,16 +134,23 @@
 .idea h2 span {
   display: block;
 }
-.idea img {
-  display: block;
+.ideaPhoto {
+  position: relative;
   width: 86%;
-  height: auto;
   margin: 36px 0 -72px;
   margin-inline-start: auto;
 }
-.idea ::selection {
+.ideaPhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* צהוב על צהוב לא נקרא: כאן הפתק לבן */
+.ideaPhoto .slip {
   background: #fff;
-  color: var(--color-primary);
+}
+.seq > div {
+  position: relative;
 }
 
 /* ---------- sequence ---------- */
@@ -161,9 +224,10 @@
 .shoots a .link {
   margin-top: 6px;
 }
-.shoots a:hover h3,
-.shoots a:hover .link {
-  color: var(--color-primary);
+.shoots a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 /* ---------- david ---------- */
@@ -242,27 +306,15 @@
   .hero {
     display: flex;
     flex-direction: row-reverse;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 40px;
+    gap: clamp(32px, 4vw, 64px);
     padding-top: 8px;
   }
-  .heroPhotos {
+  .heroPhoto {
     flex: none;
-    gap: 20px;
+    width: min(56%, 860px);
     margin: 0;
-  }
-  .heroPhotos img:first-child {
-    width: auto;
-    height: min(calc(100svh - 124px), 54vw, 860px);
-    aspect-ratio: 2 / 3;
-    object-position: 50% 50%;
-  }
-  .heroPhotos img:last-child {
-    flex: none;
-    width: auto;
-    height: min(calc(64svh - 80px), 34vw, 540px);
-    aspect-ratio: 2 / 3;
   }
   .heroText {
     flex: 1;
@@ -270,7 +322,7 @@
     padding-bottom: 4px;
   }
   .heroText h1 {
-    font-size: clamp(3.1rem, 5.6vw, 6rem);
+    font-size: clamp(3rem, 5.3vw, 5.4rem);
     line-height: 0.94;
     margin: 0;
   }
@@ -298,7 +350,7 @@
     line-height: 0.94;
     padding-block: 48px;
   }
-  .idea img {
+  .ideaPhoto {
     width: min(34vw, 520px);
     margin: -56px 0 -110px;
   }

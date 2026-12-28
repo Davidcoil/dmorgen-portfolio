@@ -40,7 +40,8 @@
   transition: background 0.2s;
 }
 .btn:hover {
-  background: var(--color-foreground);
+  background: var(--color-marker);
+  color: var(--color-foreground);
 }
 .btn:disabled {
   opacity: 0.6;
@@ -61,7 +62,7 @@
   color: inherit;
 }
 .link:hover {
-  color: var(--color-primary);
+  text-decoration-thickness: 4px;
 }
 .actions {
   display: flex;
@@ -122,7 +123,9 @@
 }
 .item:hover,
 .item[aria-current="page"] {
-  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
 }
 .item svg {
   transition: transform 0.2s;
@@ -207,7 +210,7 @@
   text-decoration: none;
 }
 .foot a:hover {
-  color: var(--color-primary);
+  text-decoration: underline;
 }
 .rights {
   color: var(--color-muted-foreground);
@@ -373,7 +376,7 @@
   max-width: 46ch;
 }
 .gal:hover h2 {
-  color: var(--color-primary);
+  text-decoration: underline;
 }
 
 /* contact */
@@ -397,7 +400,7 @@
   letter-spacing: -0.015em;
 }
 .pick a:hover b {
-  color: var(--color-primary);
+  text-decoration: underline;
 }
 .direct {
   list-style: none;
@@ -418,7 +421,7 @@
   font-weight: 600;
 }
 .direct a:hover {
-  color: var(--color-primary);
+  text-decoration: underline;
 }
 .direct span:first-child {
   font-weight: 400;
@@ -499,7 +502,7 @@
   color: inherit;
 }
 .x:hover {
-  color: var(--color-primary);
+  background: var(--color-marker);
 }
 .flow {
   flex: 1;

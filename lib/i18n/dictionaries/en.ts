@@ -41,6 +41,7 @@ export const en: Dictionary = {
     lead: "I love looking at people, getting an idea and turning it into a photograph. See for yourself.",
     book: "Book a shoot",
     work: "Explore the work",
+    direct: ["Where to stand", "how to move", "whose eyes to look into"],
   },
   work: {
     idea: "I've got an idea.",
